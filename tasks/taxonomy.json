@@ -1,0 +1,1352 @@
+[
+  {
+    "scene_id": 1,
+    "slug": "scene_01_cliffside_chase",
+    "title": "Cliffside chase",
+    "brief": "A boy chases a kite to a cliff and climbs. Check where he grips the rock and how he shifts his weight.",
+    "domain": "Human",
+    "action_class": "Solo Locomotion",
+    "modality": "S2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 4,
+      "camera": 3,
+      "shots": 3
+    },
+    "shots": 9,
+    "frames": 450,
+    "fps": 30,
+    "duration_s": 15.0,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  {
+    "scene_id": 2,
+    "slug": "scene_02_flip_and_landing",
+    "title": "Flip and landing",
+    "brief": "A stroller rolls downhill. A girl flips through the air and bounces into a café. Trace the full arc in one shot.",
+    "domain": "Human",
+    "action_class": "Solo Locomotion",
+    "modality": "V2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 2,
+      "camera": 4,
+      "shots": 1
+    },
+    "shots": 1,
+    "frames": 552,
+    "fps": 24,
+    "duration_s": 23.0,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      960,
+      540
+    ]
+  },
+  {
+    "scene_id": 3,
+    "slug": "scene_03_stealth_and_evasion",
+    "title": "Stealth and evasion",
+    "brief": "An agent slips into a barbershop and dodges along the wall. Use the doorframe to judge the distance.",
+    "domain": "Human",
+    "action_class": "Solo Locomotion",
+    "modality": "T2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 2,
+      "camera": 4,
+      "shots": 2
+    },
+    "shots": 2,
+    "frames": 584,
+    "fps": 24,
+    "duration_s": 24.33,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      960,
+      540
+    ]
+  },
+  {
+    "scene_id": 4,
+    "slug": "scene_04_recovering_balance",
+    "title": "Recovering balance",
+    "brief": "A boy stumbles on a grassy slope while chasing a kite. Watch his balance return before he accelerates.",
+    "domain": "Human",
+    "action_class": "Solo Locomotion",
+    "modality": "V2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 1,
+      "camera": 1,
+      "shots": 1
+    },
+    "shots": 13,
+    "frames": 815,
+    "fps": 30,
+    "duration_s": 27.17,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  {
+    "scene_id": 5,
+    "slug": "scene_05_lifting_a_canister",
+    "title": "Lifting a canister",
+    "brief": "Under fire, a man lifts a heavy cylinder and throws it. Check his footing at pickup and release.",
+    "domain": "Human",
+    "action_class": "Human–Object",
+    "modality": "V2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 4,
+      "camera": 3,
+      "shots": 2
+    },
+    "shots": 4,
+    "frames": 374,
+    "fps": 24,
+    "duration_s": 15.58,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  {
+    "scene_id": 6,
+    "slug": "scene_06_pulling_a_cord",
+    "title": "Pulling a cord",
+    "brief": "Unable to reach a gun, an agent hooks a cord and pulls a hair dryer closer. Follow the tension from hand to cable to tool.",
+    "domain": "Human",
+    "action_class": "Human–Object",
+    "modality": "S2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 3,
+      "camera": 3,
+      "shots": 2
+    },
+    "shots": 10,
+    "frames": 354,
+    "fps": 24,
+    "duration_s": 14.75,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      960,
+      540
+    ]
+  },
+  {
+    "scene_id": 7,
+    "slug": "scene_07_chest_module_swap",
+    "title": "Chest module swap",
+    "brief": "A technician replaces a module in a robot’s chest. Follow the glowing part as it changes hands.",
+    "domain": "Human",
+    "action_class": "Human–Object",
+    "modality": "T2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 2,
+      "camera": 1,
+      "shots": 2
+    },
+    "shots": 4,
+    "frames": 537,
+    "fps": 24,
+    "duration_s": 22.38,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      960,
+      540
+    ]
+  },
+  {
+    "scene_id": 8,
+    "slug": "scene_08_staff_strike",
+    "title": "Staff strike",
+    "brief": "A girl turns her shoulders and strikes a carved stone with a staff. Check the swing and the moment of impact.",
+    "domain": "Human",
+    "action_class": "Human–Object",
+    "modality": "T2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 1,
+      "camera": 1,
+      "shots": 4
+    },
+    "shots": 3,
+    "frames": 359,
+    "fps": 24,
+    "duration_s": 14.96,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      960,
+      540
+    ]
+  },
+  {
+    "scene_id": 9,
+    "slug": "scene_09_a_shared_lift",
+    "title": "A shared lift",
+    "brief": "Three elves lift a spray can. Two hold it upright while the third jumps onto the nozzle.",
+    "domain": "Human",
+    "action_class": "Cooperation",
+    "modality": "S2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 3,
+      "camera": 2,
+      "shots": 3
+    },
+    "shots": 17,
+    "frames": 555,
+    "fps": 24,
+    "duration_s": 23.12,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      960,
+      540
+    ]
+  },
+  {
+    "scene_id": 10,
+    "slug": "scene_10_coordinated_restraint",
+    "title": "Coordinated restraint",
+    "brief": "Two mechanical soldiers grab a man’s arms and back. Check the contact points as they force him down.",
+    "domain": "Human",
+    "action_class": "Cooperation",
+    "modality": "V2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 3,
+      "camera": 2,
+      "shots": 3
+    },
+    "shots": 6,
+    "frames": 415,
+    "fps": 24,
+    "duration_s": 17.29,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  {
+    "scene_id": 11,
+    "slug": "scene_11_mid_flight_embrace",
+    "title": "Mid-flight embrace",
+    "brief": "A pilot pulls a cat close as a clipboard flies out of reach. Check the embrace across camera cuts.",
+    "domain": "Human",
+    "action_class": "Cooperation",
+    "modality": "V2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 1,
+      "camera": 3,
+      "shots": 3
+    },
+    "shots": 6,
+    "frames": 664,
+    "fps": 24,
+    "duration_s": 27.67,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      960,
+      540
+    ]
+  },
+  {
+    "scene_id": 12,
+    "slug": "scene_12_cockpit_handoff",
+    "title": "Cockpit handoff",
+    "brief": "A dog holds the controls while a cat climbs into the seat and presses a button. Watch the canopy open.",
+    "domain": "Human",
+    "action_class": "Cooperation",
+    "modality": "S2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 4,
+      "camera": 4,
+      "shots": 3
+    },
+    "shots": 9,
+    "frames": 533,
+    "fps": 24,
+    "duration_s": 22.21,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      960,
+      540
+    ]
+  },
+  {
+    "scene_id": 13,
+    "slug": "scene_13_boxing_and_dodging",
+    "title": "Boxing and dodging",
+    "brief": "Two fighters trade blows on a stair landing. Track the distance between them after each dodge.",
+    "domain": "Human",
+    "action_class": "Confrontation",
+    "modality": "V2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 3,
+      "camera": 4,
+      "shots": 3
+    },
+    "shots": 7,
+    "frames": 520,
+    "fps": 30,
+    "duration_s": 17.33,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  {
+    "scene_id": 14,
+    "slug": "scene_14_grapple_and_counter",
+    "title": "Grapple and counter",
+    "brief": "A fighter rolls into a passage and faces two guards. Check the grapples, counters and landing.",
+    "domain": "Human",
+    "action_class": "Confrontation",
+    "modality": "V2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 3,
+      "camera": 3,
+      "shots": 3
+    },
+    "shots": 12,
+    "frames": 707,
+    "fps": 30,
+    "duration_s": 23.57,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  {
+    "scene_id": 15,
+    "slug": "scene_15_melee_and_disarm",
+    "title": "Melee and disarm",
+    "brief": "A man pins a robot’s arm in a clamp. The robot sheds its shoulder armor, breaks free and takes his wrench.",
+    "domain": "Human",
+    "action_class": "Confrontation",
+    "modality": "S2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 3,
+      "camera": 2,
+      "shots": 3
+    },
+    "shots": 17,
+    "frames": 574,
+    "fps": 24,
+    "duration_s": 23.92,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      960,
+      540
+    ]
+  },
+  {
+    "scene_id": 16,
+    "slug": "scene_16_close_range_counter",
+    "title": "Close-range counter",
+    "brief": "A mechanical arm strikes a security robot. Follow the sparks and the robot’s fall across views.",
+    "domain": "Human",
+    "action_class": "Confrontation",
+    "modality": "V2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 4,
+      "camera": 3,
+      "shots": 4
+    },
+    "shots": 12,
+    "frames": 625,
+    "fps": 24,
+    "duration_s": 26.04,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      960,
+      540
+    ]
+  },
+  {
+    "scene_id": 17,
+    "slug": "scene_17_giant_footfall",
+    "title": "Giant footfall",
+    "brief": "A giant lifts a foot, turns it and stamps down. The camera climbs the leg to reveal a girl looking up.",
+    "domain": "Creatures",
+    "action_class": "Terrestrial",
+    "modality": "S2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 4,
+      "camera": 1,
+      "shots": 1
+    },
+    "shots": 6,
+    "frames": 658,
+    "fps": 24,
+    "duration_s": 27.42,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      960,
+      540
+    ]
+  },
+  {
+    "scene_id": 18,
+    "slug": "scene_18_stretch_and_peek",
+    "title": "Stretch and peek",
+    "brief": "A rabbit wakes in a burrow, yawns and peers outside. Watch the order of head, ear and facial movements.",
+    "domain": "Creatures",
+    "action_class": "Terrestrial",
+    "modality": "T2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 2,
+      "camera": 2,
+      "shots": 1
+    },
+    "shots": 1,
+    "frames": 396,
+    "fps": 24,
+    "duration_s": 16.5,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      960,
+      540
+    ]
+  },
+  {
+    "scene_id": 19,
+    "slug": "scene_19_electric_recoil",
+    "title": "Electric recoil",
+    "brief": "An alpaca hits an electric fence and flips backward. Check the sudden reversal and landing.",
+    "domain": "Creatures",
+    "action_class": "Terrestrial",
+    "modality": "V2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 3,
+      "camera": 2,
+      "shots": 1
+    },
+    "shots": 1,
+    "frames": 392,
+    "fps": 24,
+    "duration_s": 16.33,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      960,
+      540
+    ]
+  },
+  {
+    "scene_id": 20,
+    "slug": "scene_20_under_the_fence",
+    "title": "Under the fence",
+    "brief": "An alpaca squeezes under a fence and pushes up with its front legs. Check clearance under the rail.",
+    "domain": "Creatures",
+    "action_class": "Terrestrial",
+    "modality": "T2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 1,
+      "camera": 2,
+      "shots": 1
+    },
+    "shots": 1,
+    "frames": 243,
+    "fps": 24,
+    "duration_s": 10.12,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      960,
+      540
+    ]
+  },
+  {
+    "scene_id": 21,
+    "slug": "scene_21_flap_and_glide",
+    "title": "Flap and glide",
+    "brief": "A dragon flaps and glides through gaps between rooftops and statues.",
+    "domain": "Creatures",
+    "action_class": "Flight & Swim",
+    "modality": "V2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 2,
+      "camera": 2,
+      "shots": 1
+    },
+    "shots": 7,
+    "frames": 615,
+    "fps": 24,
+    "duration_s": 25.62,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      960,
+      540
+    ]
+  },
+  {
+    "scene_id": 22,
+    "slug": "scene_22_leap_and_track",
+    "title": "Leap and track",
+    "brief": "A creature leaps onto a glowing rock and tracks three passing creatures with its head.",
+    "domain": "Creatures",
+    "action_class": "Flight & Swim",
+    "modality": "T2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 1,
+      "camera": 1,
+      "shots": 4
+    },
+    "shots": 1,
+    "frames": 561,
+    "fps": 24,
+    "duration_s": 23.38,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      960,
+      540
+    ]
+  },
+  {
+    "scene_id": 23,
+    "slug": "scene_23_dive_and_recovery",
+    "title": "Dive and recovery",
+    "brief": "An eagle dives toward a hole and gets its head stuck in a shell. Watch how it brakes and takes off again.",
+    "domain": "Creatures",
+    "action_class": "Flight & Swim",
+    "modality": "S2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 2,
+      "camera": 4,
+      "shots": 1
+    },
+    "shots": 9,
+    "frames": 605,
+    "fps": 30,
+    "duration_s": 20.17,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  {
+    "scene_id": 24,
+    "slug": "scene_24_glowing_swimmers",
+    "title": "Glowing swimmers",
+    "brief": "Glowing creatures weave around one another. Follow their paths as the front row blocks the view.",
+    "domain": "Creatures",
+    "action_class": "Flight & Swim",
+    "modality": "V2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 1,
+      "camera": 4,
+      "shots": 1
+    },
+    "shots": 1,
+    "frames": 256,
+    "fps": 24,
+    "duration_s": 10.67,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      960,
+      540
+    ]
+  },
+  {
+    "scene_id": 25,
+    "slug": "scene_25_midair_capture",
+    "title": "Midair capture",
+    "brief": "A dragon dives and catches a smaller dragon with its hind claws. Compare their speeds before and after contact.",
+    "domain": "Creatures",
+    "action_class": "Flight & Swim",
+    "modality": "V2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 4,
+      "camera": 2,
+      "shots": 4
+    },
+    "shots": 11,
+    "frames": 540,
+    "fps": 24,
+    "duration_s": 22.5,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      960,
+      540
+    ]
+  },
+  {
+    "scene_id": 26,
+    "slug": "scene_26_reach_for_fruit",
+    "title": "Reach for fruit",
+    "brief": "A penguin in a cart reaches for fruit. Use close and wide shots to judge how far it falls short.",
+    "domain": "Creatures",
+    "action_class": "Fauna–Object",
+    "modality": "S2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 2,
+      "camera": 1,
+      "shots": 4
+    },
+    "shots": 3,
+    "frames": 260,
+    "fps": 24,
+    "duration_s": 10.83,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      960,
+      540
+    ]
+  },
+  {
+    "scene_id": 27,
+    "slug": "scene_27_fetch_the_branch",
+    "title": "Fetch the branch",
+    "brief": "A puppy picks up a bouncing branch and returns it. Check how the branch turns with its mouth.",
+    "domain": "Creatures",
+    "action_class": "Fauna–Object",
+    "modality": "T2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 1,
+      "camera": 4,
+      "shots": 1
+    },
+    "shots": 5,
+    "frames": 676,
+    "fps": 24,
+    "duration_s": 28.17,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      960,
+      540
+    ]
+  },
+  {
+    "scene_id": 28,
+    "slug": "scene_28_rolling_a_giant_egg",
+    "title": "Rolling a giant egg",
+    "brief": "A meerkat climbs onto a large egg and pushes it. Watch how its footholds shift as the egg rolls.",
+    "domain": "Creatures",
+    "action_class": "Fauna–Object",
+    "modality": "V2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 4,
+      "camera": 2,
+      "shots": 4
+    },
+    "shots": 7,
+    "frames": 870,
+    "fps": 30,
+    "duration_s": 29.0,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  {
+    "scene_id": 29,
+    "slug": "scene_29_hauling_timber",
+    "title": "Hauling timber",
+    "brief": "Franck drags a log across a slope. One sheep pulls the rope taut as four others turn or graze.",
+    "domain": "Creatures",
+    "action_class": "Fauna–Object",
+    "modality": "V2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 2,
+      "camera": 1,
+      "shots": 2
+    },
+    "shots": 2,
+    "frames": 675,
+    "fps": 24,
+    "duration_s": 28.12,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      960,
+      540
+    ]
+  },
+  {
+    "scene_id": 30,
+    "slug": "scene_30_escape_underground",
+    "title": "Escape underground",
+    "brief": "A meerkat runs for a hole under an eggshell as a bird of prey swoops down.",
+    "domain": "Creatures",
+    "action_class": "Inter-Species",
+    "modality": "S2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 4,
+      "camera": 3,
+      "shots": 4
+    },
+    "shots": 11,
+    "frames": 562,
+    "fps": 30,
+    "duration_s": 18.73,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  {
+    "scene_id": 31,
+    "slug": "scene_31_rescue_on_the_tracks",
+    "title": "Rescue on the tracks",
+    "brief": "A penguin tugs at a branch on the tracks. Time the alpaca’s intervention against the approaching train.",
+    "domain": "Creatures",
+    "action_class": "Inter-Species",
+    "modality": "S2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 3,
+      "camera": 3,
+      "shots": 2
+    },
+    "shots": 10,
+    "frames": 681,
+    "fps": 24,
+    "duration_s": 28.38,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      960,
+      540
+    ]
+  },
+  {
+    "scene_id": 32,
+    "slug": "scene_32_feeding_time",
+    "title": "Feeding time",
+    "brief": "A girl fills a bowl while a dog and a hen compete for food. Check their gaze and reactions.",
+    "domain": "Creatures",
+    "action_class": "Inter-Species",
+    "modality": "V2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 4,
+      "camera": 3,
+      "shots": 2
+    },
+    "shots": 1,
+    "frames": 720,
+    "fps": 24,
+    "duration_s": 30.0,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      960,
+      540
+    ]
+  },
+  {
+    "scene_id": 33,
+    "slug": "scene_33_freeing_a_bird",
+    "title": "Freeing a bird",
+    "brief": "A girl frees a bird from a plastic ring. Watch the transition from support to flight.",
+    "domain": "Creatures",
+    "action_class": "Inter-Species",
+    "modality": "S2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 1,
+      "camera": 2,
+      "shots": 2
+    },
+    "shots": 5,
+    "frames": 546,
+    "fps": 24,
+    "duration_s": 22.75,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      960,
+      540
+    ]
+  },
+  {
+    "scene_id": 34,
+    "slug": "scene_34_drift_and_recovery",
+    "title": "Drift and recovery",
+    "brief": "A car skids around a bend and straightens out. Compare the heading of its nose with its actual path.",
+    "domain": "Mecha & Props",
+    "action_class": "Vehicles",
+    "modality": "V2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 4,
+      "camera": 3,
+      "shots": 3
+    },
+    "shots": 1,
+    "frames": 420,
+    "fps": 30,
+    "duration_s": 14.0,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  {
+    "scene_id": 35,
+    "slug": "scene_35_mine_cart_impact",
+    "title": "Mine cart impact",
+    "brief": "A mine cart speeds down a track and smashes a barrier. Check wheel contact and flying debris.",
+    "domain": "Mecha & Props",
+    "action_class": "Vehicles",
+    "modality": "V2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 3,
+      "camera": 4,
+      "shots": 2
+    },
+    "shots": 5,
+    "frames": 276,
+    "fps": 24,
+    "duration_s": 11.5,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      960,
+      540
+    ]
+  },
+  {
+    "scene_id": 36,
+    "slug": "scene_36_wing_deployment",
+    "title": "Wing deployment",
+    "brief": "A pilot pulls a lever and rope to unfold membrane wings. Match the wingbeats to the pitch of the craft.",
+    "domain": "Mecha & Props",
+    "action_class": "Vehicles",
+    "modality": "S2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 3,
+      "camera": 4,
+      "shots": 4
+    },
+    "shots": 10,
+    "frames": 473,
+    "fps": 24,
+    "duration_s": 19.71,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      960,
+      540
+    ]
+  },
+  {
+    "scene_id": 37,
+    "slug": "scene_37_vertical_liftoff",
+    "title": "Vertical liftoff",
+    "brief": "A pilot starts the engine. Watch the craft break through the roof and climb into the clouds.",
+    "domain": "Mecha & Props",
+    "action_class": "Vehicles",
+    "modality": "S2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 2,
+      "camera": 2,
+      "shots": 4
+    },
+    "shots": 7,
+    "frames": 551,
+    "fps": 24,
+    "duration_s": 22.96,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      960,
+      540
+    ]
+  },
+  {
+    "scene_id": 38,
+    "slug": "scene_38_colossus_awakening",
+    "title": "Colossus awakening",
+    "brief": "A stone giant’s core lights up. It lifts its torso and straightens its knees as rubble falls.",
+    "domain": "Mecha & Props",
+    "action_class": "Mechanisms",
+    "modality": "V2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 2,
+      "camera": 4,
+      "shots": 4
+    },
+    "shots": 1,
+    "frames": 714,
+    "fps": 30,
+    "duration_s": 23.8,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  {
+    "scene_id": 39,
+    "slug": "scene_39_rotating_cockpit",
+    "title": "Rotating cockpit",
+    "brief": "A mechanical arm approaches a work station. A clamp turns the cockpit while maintaining clearance.",
+    "domain": "Mecha & Props",
+    "action_class": "Mechanisms",
+    "modality": "S2V",
+    "track": "cinematic_4d",
+    "motion_only": false,
+    "complexity": {
+      "event": 1,
+      "camera": 2,
+      "shots": 4
+    },
+    "shots": 3,
+    "frames": 840,
+    "fps": 30,
+    "duration_s": 28.0,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  {
+    "scene_id": 40,
+    "slug": "scene_40_unfolding_mech",
+    "title": "Unfolding mech",
+    "brief": "A folded mech extends four legs and lifts a turret. Track when each foot touches down.",
+    "domain": "Mecha & Props",
+    "action_class": "Mechanisms",
+    "modality": "T2V",
+    "track": "cinematic_4d",
+    "motion_only": true,
+    "complexity": {
+      "event": 1,
+      "camera": 1,
+      "shots": 4
+    },
+    "shots": 2,
+    "frames": 411,
+    "fps": 30,
+    "duration_s": 13.7,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  {
+    "scene_id": 41,
+    "slug": "scene_41_downhill_bounce",
+    "title": "Downhill bounce",
+    "brief": "A basketball rolls off a platform and bounces downhill. Use the seams to follow its spin.",
+    "domain": "Mecha & Props",
+    "action_class": "Prop Dynamics",
+    "modality": "V2V",
+    "track": "prop_dynamics",
+    "motion_only": false,
+    "complexity": {
+      "event": 2,
+      "camera": 3,
+      "shots": 2
+    },
+    "shots": 1,
+    "frames": 312,
+    "fps": 24,
+    "duration_s": 13.0,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "scene_id": 42,
+    "slug": "scene_42_steel_ball_collisions",
+    "title": "Steel ball collisions",
+    "brief": "Eight steel balls roll through intersecting grooves. Follow their collisions as they settle.",
+    "domain": "Mecha & Props",
+    "action_class": "Prop Dynamics",
+    "modality": "V2V",
+    "track": "prop_dynamics",
+    "motion_only": false,
+    "complexity": {
+      "event": 3,
+      "camera": 4,
+      "shots": 2
+    },
+    "shots": 1,
+    "frames": 250,
+    "fps": 24,
+    "duration_s": 10.42,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      2560,
+      2560
+    ]
+  },
+  {
+    "scene_id": 43,
+    "slug": "scene_43_bowling_strike",
+    "title": "Bowling strike",
+    "brief": "A bowling ball drops, slides, then rolls into ten pins. Track which pins fall first.",
+    "domain": "Mecha & Props",
+    "action_class": "Prop Dynamics",
+    "modality": "V2V",
+    "track": "prop_dynamics",
+    "motion_only": false,
+    "complexity": {
+      "event": 3,
+      "camera": 3,
+      "shots": 3
+    },
+    "shots": 1,
+    "frames": 288,
+    "fps": 24,
+    "duration_s": 12.0,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "scene_id": 44,
+    "slug": "scene_44_glass_fracture",
+    "title": "Glass fracture",
+    "brief": "A red-capped bottle shatters a glass panel. Watch the shards as the camera circles and the action slows.",
+    "domain": "Mecha & Props",
+    "action_class": "Prop Dynamics",
+    "modality": "V2V",
+    "track": "prop_dynamics",
+    "motion_only": false,
+    "complexity": {
+      "event": 1,
+      "camera": 1,
+      "shots": 1
+    },
+    "shots": 1,
+    "frames": 311,
+    "fps": 24,
+    "duration_s": 12.96,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      540,
+      960
+    ]
+  },
+  {
+    "scene_id": 45,
+    "slug": "scene_45_tower_collapse",
+    "title": "Tower collapse",
+    "brief": "A metal ball hits a wooden tower. Watch the supports shift before the tower collapses.",
+    "domain": "Mecha & Props",
+    "action_class": "Prop Dynamics",
+    "modality": "V2V",
+    "track": "prop_dynamics",
+    "motion_only": false,
+    "complexity": {
+      "event": 1,
+      "camera": 2,
+      "shots": 3
+    },
+    "shots": 1,
+    "frames": 360,
+    "fps": 24,
+    "duration_s": 15.0,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "scene_id": 46,
+    "slug": "scene_46_domino_effect",
+    "title": "Domino effect",
+    "brief": "Lipsticks topple in sequence. The last one tips off the edge while the others stay on the table.",
+    "domain": "Mecha & Props",
+    "action_class": "Contraptions",
+    "modality": "V2V",
+    "track": "prop_dynamics",
+    "motion_only": false,
+    "complexity": {
+      "event": 3,
+      "camera": 2,
+      "shots": 1
+    },
+    "shots": 1,
+    "frames": 136,
+    "fps": 24,
+    "duration_s": 5.67,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      1080,
+      1920
+    ]
+  },
+  {
+    "scene_id": 47,
+    "slug": "scene_47_marble_run",
+    "title": "Marble run",
+    "brief": "A marble drops into a curved tube and rolls into a brass bowl. Trace its path through both levels.",
+    "domain": "Mecha & Props",
+    "action_class": "Contraptions",
+    "modality": "V2V",
+    "track": "prop_dynamics",
+    "motion_only": false,
+    "complexity": {
+      "event": 3,
+      "camera": 1,
+      "shots": 2
+    },
+    "shots": 1,
+    "frames": 500,
+    "fps": 30,
+    "duration_s": 16.67,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  {
+    "scene_id": 48,
+    "slug": "scene_48_newton_s_cradle",
+    "title": "Newton’s cradle",
+    "brief": "Five steel balls hang in a row. Track the timing and decreasing amplitude of the two outer balls.",
+    "domain": "Mecha & Props",
+    "action_class": "Contraptions",
+    "modality": "V2V",
+    "track": "prop_dynamics",
+    "motion_only": false,
+    "complexity": {
+      "event": 4,
+      "camera": 2,
+      "shots": 1
+    },
+    "shots": 1,
+    "frames": 312,
+    "fps": 24,
+    "duration_s": 13.0,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "scene_id": 49,
+    "slug": "scene_49_counterweight_launch",
+    "title": "Counterweight launch",
+    "brief": "A counterweight drops and a long arm throws a rock over a roof. Follow the rock to the top of its arc.",
+    "domain": "Mecha & Props",
+    "action_class": "Contraptions",
+    "modality": "V2V",
+    "track": "prop_dynamics",
+    "motion_only": false,
+    "complexity": {
+      "event": 4,
+      "camera": 1,
+      "shots": 4
+    },
+    "shots": 1,
+    "frames": 384,
+    "fps": 24,
+    "duration_s": 16.0,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "scene_id": 50,
+    "slug": "scene_50_chain_reaction",
+    "title": "Chain reaction",
+    "brief": "Thirty dominoes release a metal ball that trips a lever. Follow the smaller ball into the catch tray.",
+    "domain": "Mecha & Props",
+    "action_class": "Contraptions",
+    "modality": "V2V",
+    "track": "prop_dynamics",
+    "motion_only": false,
+    "complexity": {
+      "event": 4,
+      "camera": 1,
+      "shots": 4
+    },
+    "shots": 1,
+    "frames": 480,
+    "fps": 24,
+    "duration_s": 20.0,
+    "conditions": [
+      "without_assets"
+    ],
+    "resolution": [
+      1920,
+      1080
+    ]
+  }
+]

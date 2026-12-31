@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "4dcodegym"
+version = "1.0.0"
+description = "4DCodeGym: Benchmarking Coding Agents for Cinematic Video Creation"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26,<3",
+    "Pillow>=10.0",
+    "opencv-python-headless>=4.8",
+    "huggingface_hub>=0.23",
+]
+
+[project.optional-dependencies]
+dino = [
+    "torch>=2.1",
+    "timm>=1.0",
+    "transformers>=4.40",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["codegym*", "harness*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"

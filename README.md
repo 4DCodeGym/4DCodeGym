@@ -34,6 +34,7 @@ https://github.com/user-attachments/assets/6a99868d-2bf3-4bf9-95fb-c22f01ef7c5b
 
 ## News
 
+- **[2026-12-31 · v1.0.1]** **Evaluator & CLI Bug-Fix Update**: Fixed Python 3.10/3.11 compatibility in `score-physics`, upgraded 3D engineering probes (dual-pose rig actuation/reset & frustum relief) and 4D motion physics checks, added Prop Dynamics `without_assets` 3D blending, upgraded two-stage VLM review with V2V reference frames, hardened Harbor sandbox export, and added `scene_07`/`scene_16` role collection alias resolution. **If you cloned earlier, please run `git pull` (or re-clone) to get the latest fixes.**
 - **[2026-12]** Launched the **[4DCodeGym Website](https://www.4dcodegym.site)**, interactive 12-model video arena, and **[technical blog](https://www.4dcodegym.site/blog/)**.
 - **[2026-12]** Released the full open-source evaluation suite: C++17 geometry & frustum analyzers, headless Blender 5.2.2 probes, Docker sandbox, Harbor 1.4 exporter, and all 50 scenes + white-box rubrics on **[Hugging Face](https://huggingface.co/datasets/4DCodeGym/4DCodeGym-Dataset)**.
 - **[Upcoming]** Technical report (arXiv) and open community submission tracks for new high-difficulty 4D scenes & frontier agents.

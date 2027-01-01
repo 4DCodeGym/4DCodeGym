@@ -16,7 +16,7 @@ def test_taxonomy_50_scenes():
     assert len(cinema) == 40
     assert len(rigid) == 10
     for item in tax:
-        assert item["conditions"] == ["without_assets"]
+        assert item["conditions"] == ["without_assets", "with_assets"]
         assert int(item["shots"]) >= 1
 
 

@@ -50,3 +50,20 @@ def test_harbor_test_sh_offline_and_fail_safe():
         assert "--skip-dino" in test_sh
         df = (out / "s15-s2v-without_assets" / "environment" / "Dockerfile").read_text(encoding="utf-8")
         assert "chown 0:0 /task" in df
+
+
+def test_harbor_with_assets_stages_scene_blend_into_workspace():
+    with tempfile.TemporaryDirectory() as tmp:
+        ds = Path(tmp) / "ds"
+        cond_dir = ds / "tasks" / "scene_03_stealth_and_evasion" / "with_assets"
+        cond_dir.mkdir(parents=True)
+        (cond_dir / "TASK.md").write_text("# Task\nUse /workspace/scene.blend", encoding="utf-8")
+        (cond_dir / "task.json").write_text("{}", encoding="utf-8")
+        (cond_dir / "scene.blend").write_bytes(b"BLENDER-dummy")
+        out = Path(tmp) / "harbor"
+        export_harbor_tasks(out_dir=out, scene_ids=[3], conditions=["with_assets"], dataset_dir=ds)
+        tdir = out / "s03-t2v-with_assets"
+        assert (tdir / "environment" / "workspace_inputs" / "scene.blend").is_file()
+        assert not (tdir / "environment" / "task_inputs" / "scene.blend").exists()
+        df = (tdir / "environment" / "Dockerfile").read_text(encoding="utf-8")
+        assert "COPY --chown=10001:10001 workspace_inputs/ /workspace/" in df

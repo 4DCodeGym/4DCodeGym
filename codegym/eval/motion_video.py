@@ -248,7 +248,9 @@ def compute_dino_gate(
         cdur = n_tot / max(vfps, 1e-6)
         cand_imgs = [f for f in (read_rgb(int(round(t * vfps))) for t in np.arange(0.0, max(cdur, 0.1), 0.5)) if f is not None]
         cap.release()
-        if not ref_imgs or not cand_imgs:
+        if not ref_imgs:
+            return None
+        if not cand_imgs:
             return 0.0
         er = _embed_images(ref_imgs, proc, model, dev)
         ec = _embed_images(cand_imgs, proc, model, dev)

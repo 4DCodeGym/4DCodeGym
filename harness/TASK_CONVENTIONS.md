@@ -20,6 +20,7 @@ Organize scene objects into explicit top-level collections so deterministic eval
 - **Resolution & Samples**: Match the per-task resolution and Cycles sample count specified in `task.json` / `TASK.md` (e.g., `960x540`, `1280x720`, or `1920x1080`).
 - **Frame Rate & Length**: Exact per-task FPS (`24` or `30`) and frame count specified in `task.json` / `TASK.md`.
 - **Input Directory**: Task prompts (`TASK.md`, `task.json`) and reference media (`reference.mp4` / `storyboard_*.png`) are mounted read-only at `/task`.
+- **Supplied Static Assets (`with_assets`)**: For `with_assets` tasks, the supplied static scene file is placed writable at `/workspace/scene.blend`.
 
 ## 4. Required Deliverables
 1. `/workspace/submission.blend` — Self-contained Blender 5.2.2 file with all external textures/assets packed (`bpy.ops.file.pack_all()`).

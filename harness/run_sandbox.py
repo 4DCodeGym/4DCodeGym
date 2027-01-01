@@ -16,7 +16,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 def main() -> int:
     parser = argparse.ArgumentParser(description="Prepare workspace and launch 4DCodeGym Docker sandbox.")
     parser.add_argument("--scene", type=int, required=True, help="Scene ID (e.g., 1, 15, 45)")
-    parser.add_argument("--condition", choices=["without_assets"], default="without_assets")
+    parser.add_argument("--condition", choices=["without_assets", "with_assets"], default="without_assets")
     parser.add_argument("--dataset-dir", type=Path, default=REPO_ROOT / "dataset", help="Local HF dataset directory")
     parser.add_argument("--workdir", type=Path, required=True, help="Host run directory (creates workspace/ and task/)")
     parser.add_argument("--image", default="4dcodegym-sandbox:latest", help="Docker image tag")
@@ -41,7 +41,7 @@ def main() -> int:
     src_media = scene_root / "media"
     if src_cond.exists():
         for item in src_cond.iterdir():
-            dst = task_dir / item.name
+            dst = (ws_dir / item.name) if item.name == "scene.blend" else (task_dir / item.name)
             if item.is_dir():
                 shutil.copytree(item, dst, dirs_exist_ok=True)
             else:

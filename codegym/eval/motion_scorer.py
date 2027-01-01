@@ -319,7 +319,8 @@ def score_motion_from_probe(
     video_stats: dict[str, Any] | None = None,
     dino_score: float | None = None,
 ) -> dict[str, Any]:
-    cond_spec = rubric["motion"]["conditions"][condition]
+    conds = rubric["motion"]["conditions"]
+    cond_spec = conds.get(condition) or conds["without_assets"]
     criteria = cond_spec["criteria"]
     rows = []
     for c in criteria:

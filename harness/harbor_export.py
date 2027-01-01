@@ -76,7 +76,7 @@ def _render_test_sh(scene: dict, condition: str) -> str:
             "REF_ARG=()\n"
             'if [ -f "$REF_VIDEO" ]; then REF_ARG=(--ref-video "$REF_VIDEO"); fi\n'
             f'python3 "$CODEGYM_ROOT/codegym.py" score-physics '
-            f"--scene {sid} --condition v2v-{condition} "
+            f"--scene {sid} --condition v2v-{condition} --no-3d "
             '--blend /workspace/submission.blend --video /workspace/answer.mp4 "${REF_ARG[@]}" '
             "--out /logs/verifier/result.json"
         )
@@ -177,6 +177,7 @@ def export_harbor_tasks(
 
             inst_txt = None
             has_task_files = False
+            has_workspace_files = False
             if dataset_dir is not None:
                 ds_scene = Path(dataset_dir) / "tasks" / slug
                 cand = ds_scene / cond / "TASK.md"
@@ -189,6 +190,12 @@ def export_harbor_tasks(
                     if src_f.is_file():
                         shutil.copy2(src_f, task_stage / fn)
                         has_task_files = True
+                src_blend = ds_scene / cond / "scene.blend"
+                if src_blend.is_file():
+                    ws_stage = env_dir / "workspace_inputs"
+                    ws_stage.mkdir(exist_ok=True)
+                    shutil.copy2(src_blend, ws_stage / "scene.blend")
+                    has_workspace_files = True
                 media_dir = ds_scene / "media"
                 if media_dir.is_dir():
                     for mf in sorted(media_dir.iterdir()):
@@ -201,10 +208,15 @@ def export_harbor_tasks(
             (tdir / "instruction.md").write_text(inst_txt, encoding="utf-8")
 
             df_content = dockerfile_base
+            copy_lines = []
             if has_task_files:
+                copy_lines.append("COPY --chown=0:0 --chmod=444 task_inputs/ /task/")
+            if has_workspace_files:
+                copy_lines.append("COPY --chown=10001:10001 workspace_inputs/ /workspace/")
+            if copy_lines:
                 df_content = df_content.replace(
                     "USER 10001:10001",
-                    "COPY --chown=0:0 --chmod=444 task_inputs/ /task/\n\nUSER 10001:10001",
+                    "\n".join(copy_lines) + "\n\nUSER 10001:10001",
                 )
             (env_dir / "Dockerfile").write_text(df_content, encoding="utf-8")
 
@@ -217,7 +229,7 @@ def export_harbor_tasks(
 
     ds_lines = [
         'name = "4dcodegym"',
-        'version = "1.0.0"',
+        'version = "1.0.1"',
         'schema_version = "1.4"',
         "",
         "tasks = [",

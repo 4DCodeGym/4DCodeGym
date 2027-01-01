@@ -17,9 +17,13 @@
    limitations under the License.
 
 ---
-Note on Dataset Specifications & Reference Media:
+Note on Dataset Specifications, Static Assets & Reference Media:
 Benchmark task prompts, metadata (`tasks/taxonomy.json`), documentation, and
-white-box rubrics are released under CC-BY-4.0. Reference video clips and
-storyboard frames hosted in the companion Hugging Face dataset are provided
-strictly for evaluation only (no AI model training, no redistribution of
-complete third-party 3D source assets) and remain subject to underlying third-party rights.
+white-box rubrics are released under CC-BY-4.0. In the companion Hugging Face
+dataset (`4DCodeGym/4DCodeGym-Dataset`), static assets in the Blender Studio
+subset (`subsets/blender_studio.json`, 27 scenes) remain under CC-BY-3.0 /
+CC-BY-4.0 (© Blender Foundation, studio.blender.org); additional static assets
+(`subsets/research_eval_only.json`, 23 scenes) and non-CC-BY reference media are
+provided strictly for non-commercial academic evaluation only (no AI model
+training, no commercial use or redistribution) and remain subject to underlying
+third-party rights.

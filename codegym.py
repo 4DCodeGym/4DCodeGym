@@ -133,7 +133,6 @@ def cmd_check_submission(args: argparse.Namespace) -> int:
         expected_width=exp_w,
         expected_height=exp_h,
         blender_bin=args.blender,
-        with_3d=not getattr(args, "no_3d", False),
     )
     print(json.dumps(res, indent=2))
     return 0 if res["ok"] else 1
@@ -402,7 +401,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     ip = sub.add_parser("inspect", help="Inspect scene metadata (and full prompt if HF dataset is downloaded)")
     ip.add_argument("scene_id", help="Scene ID (e.g., 1, 15, 45)")
-    ip.add_argument("--condition", choices=["without_assets"], default="without_assets")
+    ip.add_argument("--condition", choices=["without_assets", "with_assets"], default="without_assets")
     ip.add_argument("--dataset-dir", default="dataset", help="Local HF dataset directory")
     ip.add_argument("--json", action="store_true", help="Emit raw JSON")
     ip.set_defaults(func=cmd_inspect)
@@ -429,7 +428,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     sm = sub.add_parser("score-motion", help="Run end-to-end 4D Motion evaluation on a .blend + .mp4 submission")
     sm.add_argument("--scene", required=True, help="Cinema scene ID (see `codegym.py list --track cinematic_4d`)")
-    sm.add_argument("--condition", default="without_assets", choices=["without_assets"])
+    sm.add_argument("--condition", default="without_assets", choices=["without_assets", "with_assets"])
     sm.add_argument("--dataset-dir", default="dataset", help="Path to local Hugging Face dataset directory")
     sm.add_argument("--blend", required=True, help="Candidate submission.blend")
     sm.add_argument("--video", default=None, help="Candidate rendered answer.mp4")
@@ -457,7 +456,7 @@ def build_parser() -> argparse.ArgumentParser:
     eh.add_argument("--out", required=True, help="Output directory for Harbor task folders")
     eh.add_argument("--dataset-dir", default=None, help="Optional local Hugging Face dataset dir for full TASK.md prompts")
     eh.add_argument("--scenes", default=None, help="Comma-separated scene IDs (default: all 50 scenes)")
-    eh.add_argument("--condition", default="without_assets", choices=["without_assets"])
+    eh.add_argument("--condition", default="without_assets", choices=["without_assets", "with_assets"])
     eh.add_argument("--timeout", type=int, default=18000, help="Agent timeout in seconds (default: 18000)")
     eh.add_argument("--cpus", type=int, default=16, help="Sandbox vCPU count in task.toml (default: 16; official eval up to 64)")
     eh.add_argument("--memory-mb", type=int, default=65536, help="Sandbox RAM in MB in task.toml (default: 65536; official eval up to 131072)")

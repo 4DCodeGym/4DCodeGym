@@ -184,7 +184,7 @@ def export_harbor_tasks(
                     inst_txt = cand.read_text(encoding="utf-8")
                 task_stage = env_dir / "task_inputs"
                 task_stage.mkdir(exist_ok=True)
-                for fn in ("TASK.md", "task.json"):
+                for fn in ("TASK.md", "task.json", "scene.blend"):
                     src_f = ds_scene / cond / fn
                     if src_f.is_file():
                         shutil.copy2(src_f, task_stage / fn)
@@ -217,7 +217,7 @@ def export_harbor_tasks(
 
     ds_lines = [
         'name = "4dcodegym"',
-        'version = "1.0.0"',
+        'version = "1.0.1"',
         'schema_version = "1.4"',
         "",
         "tasks = [",

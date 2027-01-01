@@ -60,7 +60,7 @@ authors:
     given-names: "Xierui"
   - family-names: "Zhu"
     given-names: "Lei"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-29"
 license: "Apache-2.0"
 url: "https://www.4dcodegym.site"

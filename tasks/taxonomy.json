@@ -19,12 +19,15 @@
     "fps": 30,
     "duration_s": 15.0,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       1280,
       720
-    ]
+    ],
+    "asset_subset": "research_eval_only",
+    "asset_license": "Evaluation-Only (Non-Commercial Research; No AI Training)"
   },
   {
     "scene_id": 2,
@@ -46,12 +49,16 @@
     "fps": 24,
     "duration_s": 23.0,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       960,
       540
-    ]
+    ],
+    "asset_subset": "blender_studio",
+    "asset_source": "Coffee Run (Blender Studio)",
+    "asset_license": "CC-BY-4.0"
   },
   {
     "scene_id": 3,
@@ -73,12 +80,16 @@
     "fps": 24,
     "duration_s": 24.33,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       960,
       540
-    ]
+    ],
+    "asset_subset": "blender_studio",
+    "asset_source": "Agent 327: Operation Barbershop (Blender Studio)",
+    "asset_license": "CC-BY-4.0"
   },
   {
     "scene_id": 4,
@@ -100,12 +111,15 @@
     "fps": 30,
     "duration_s": 27.17,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       1280,
       720
-    ]
+    ],
+    "asset_subset": "research_eval_only",
+    "asset_license": "Evaluation-Only (Non-Commercial Research; No AI Training)"
   },
   {
     "scene_id": 5,
@@ -127,12 +141,15 @@
     "fps": 24,
     "duration_s": 15.58,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       1280,
       720
-    ]
+    ],
+    "asset_subset": "research_eval_only",
+    "asset_license": "Evaluation-Only (Non-Commercial Research; No AI Training)"
   },
   {
     "scene_id": 6,
@@ -154,12 +171,16 @@
     "fps": 24,
     "duration_s": 14.75,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       960,
       540
-    ]
+    ],
+    "asset_subset": "blender_studio",
+    "asset_source": "Agent 327: Operation Barbershop (Blender Studio)",
+    "asset_license": "CC-BY-4.0"
   },
   {
     "scene_id": 7,
@@ -181,12 +202,16 @@
     "fps": 24,
     "duration_s": 22.38,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       960,
       540
-    ]
+    ],
+    "asset_subset": "blender_studio",
+    "asset_source": "Charge (Blender Studio)",
+    "asset_license": "CC-BY-4.0"
   },
   {
     "scene_id": 8,
@@ -208,12 +233,16 @@
     "fps": 24,
     "duration_s": 14.96,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       960,
       540
-    ]
+    ],
+    "asset_subset": "blender_studio",
+    "asset_source": "Spring (Blender Studio)",
+    "asset_license": "CC-BY-4.0"
   },
   {
     "scene_id": 9,
@@ -235,12 +264,16 @@
     "fps": 24,
     "duration_s": 23.12,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       960,
       540
-    ]
+    ],
+    "asset_subset": "blender_studio",
+    "asset_source": "Sprite Fright (Blender Studio)",
+    "asset_license": "CC-BY-4.0"
   },
   {
     "scene_id": 10,
@@ -262,12 +295,15 @@
     "fps": 24,
     "duration_s": 17.29,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       1280,
       720
-    ]
+    ],
+    "asset_subset": "research_eval_only",
+    "asset_license": "Evaluation-Only (Non-Commercial Research; No AI Training)"
   },
   {
     "scene_id": 11,
@@ -289,12 +325,16 @@
     "fps": 24,
     "duration_s": 27.67,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       960,
       540
-    ]
+    ],
+    "asset_subset": "blender_studio",
+    "asset_source": "Wing It! (Blender Studio)",
+    "asset_license": "CC-BY-4.0"
   },
   {
     "scene_id": 12,
@@ -316,12 +356,16 @@
     "fps": 24,
     "duration_s": 22.21,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       960,
       540
-    ]
+    ],
+    "asset_subset": "blender_studio",
+    "asset_source": "Wing It! (Blender Studio)",
+    "asset_license": "CC-BY-4.0"
   },
   {
     "scene_id": 13,
@@ -343,12 +387,15 @@
     "fps": 30,
     "duration_s": 17.33,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       1280,
       720
-    ]
+    ],
+    "asset_subset": "research_eval_only",
+    "asset_license": "Evaluation-Only (Non-Commercial Research; No AI Training)"
   },
   {
     "scene_id": 14,
@@ -370,12 +417,15 @@
     "fps": 30,
     "duration_s": 23.57,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       1280,
       720
-    ]
+    ],
+    "asset_subset": "research_eval_only",
+    "asset_license": "Evaluation-Only (Non-Commercial Research; No AI Training)"
   },
   {
     "scene_id": 15,
@@ -397,12 +447,16 @@
     "fps": 24,
     "duration_s": 23.92,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       960,
       540
-    ]
+    ],
+    "asset_subset": "blender_studio",
+    "asset_source": "Charge (Blender Studio)",
+    "asset_license": "CC-BY-4.0"
   },
   {
     "scene_id": 16,
@@ -424,12 +478,16 @@
     "fps": 24,
     "duration_s": 26.04,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       960,
       540
-    ]
+    ],
+    "asset_subset": "blender_studio",
+    "asset_source": "Charge (Blender Studio)",
+    "asset_license": "CC-BY-4.0"
   },
   {
     "scene_id": 17,
@@ -451,12 +509,16 @@
     "fps": 24,
     "duration_s": 27.42,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       960,
       540
-    ]
+    ],
+    "asset_subset": "blender_studio",
+    "asset_source": "Spring (Blender Studio)",
+    "asset_license": "CC-BY-4.0"
   },
   {
     "scene_id": 18,
@@ -478,12 +540,16 @@
     "fps": 24,
     "duration_s": 16.5,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       960,
       540
-    ]
+    ],
+    "asset_subset": "blender_studio",
+    "asset_source": "Big Buck Bunny (Blender Studio)",
+    "asset_license": "CC-BY-3.0"
   },
   {
     "scene_id": 19,
@@ -505,12 +571,16 @@
     "fps": 24,
     "duration_s": 16.33,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       960,
       540
-    ]
+    ],
+    "asset_subset": "blender_studio",
+    "asset_source": "Caminandes 2: Gran Dillama (Blender Studio)",
+    "asset_license": "CC-BY-3.0"
   },
   {
     "scene_id": 20,
@@ -532,12 +602,16 @@
     "fps": 24,
     "duration_s": 10.12,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       960,
       540
-    ]
+    ],
+    "asset_subset": "blender_studio",
+    "asset_source": "Caminandes 2: Gran Dillama (Blender Studio)",
+    "asset_license": "CC-BY-3.0"
   },
   {
     "scene_id": 21,
@@ -559,12 +633,16 @@
     "fps": 24,
     "duration_s": 25.62,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       960,
       540
-    ]
+    ],
+    "asset_subset": "blender_studio",
+    "asset_source": "Sintel (Blender Studio)",
+    "asset_license": "CC-BY-3.0"
   },
   {
     "scene_id": 22,
@@ -586,12 +664,16 @@
     "fps": 24,
     "duration_s": 23.38,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       960,
       540
-    ]
+    ],
+    "asset_subset": "blender_studio",
+    "asset_source": "Singularity (Blender Studio)",
+    "asset_license": "CC-BY-4.0"
   },
   {
     "scene_id": 23,
@@ -613,12 +695,15 @@
     "fps": 30,
     "duration_s": 20.17,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       1280,
       720
-    ]
+    ],
+    "asset_subset": "research_eval_only",
+    "asset_license": "Evaluation-Only (Non-Commercial Research; No AI Training)"
   },
   {
     "scene_id": 24,
@@ -640,12 +725,16 @@
     "fps": 24,
     "duration_s": 10.67,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       960,
       540
-    ]
+    ],
+    "asset_subset": "blender_studio",
+    "asset_source": "Singularity (Blender Studio)",
+    "asset_license": "CC-BY-4.0"
   },
   {
     "scene_id": 25,
@@ -667,12 +756,16 @@
     "fps": 24,
     "duration_s": 22.5,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       960,
       540
-    ]
+    ],
+    "asset_subset": "blender_studio",
+    "asset_source": "Sintel (Blender Studio)",
+    "asset_license": "CC-BY-3.0"
   },
   {
     "scene_id": 26,
@@ -694,12 +787,16 @@
     "fps": 24,
     "duration_s": 10.83,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       960,
       540
-    ]
+    ],
+    "asset_subset": "blender_studio",
+    "asset_source": "Caminandes 3: Llamigos (Blender Studio)",
+    "asset_license": "CC-BY-4.0"
   },
   {
     "scene_id": 27,
@@ -721,12 +818,16 @@
     "fps": 24,
     "duration_s": 28.17,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       960,
       540
-    ]
+    ],
+    "asset_subset": "blender_studio",
+    "asset_source": "Spring (Blender Studio)",
+    "asset_license": "CC-BY-4.0"
   },
   {
     "scene_id": 28,
@@ -748,12 +849,15 @@
     "fps": 30,
     "duration_s": 29.0,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       1280,
       720
-    ]
+    ],
+    "asset_subset": "research_eval_only",
+    "asset_license": "Evaluation-Only (Non-Commercial Research; No AI Training)"
   },
   {
     "scene_id": 29,
@@ -775,12 +879,16 @@
     "fps": 24,
     "duration_s": 28.12,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       960,
       540
-    ]
+    ],
+    "asset_subset": "blender_studio",
+    "asset_source": "Cosmos Laundromat (Blender Studio)",
+    "asset_license": "CC-BY-4.0"
   },
   {
     "scene_id": 30,
@@ -802,12 +910,15 @@
     "fps": 30,
     "duration_s": 18.73,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       1280,
       720
-    ]
+    ],
+    "asset_subset": "research_eval_only",
+    "asset_license": "Evaluation-Only (Non-Commercial Research; No AI Training)"
   },
   {
     "scene_id": 31,
@@ -829,12 +940,16 @@
     "fps": 24,
     "duration_s": 28.38,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       960,
       540
-    ]
+    ],
+    "asset_subset": "blender_studio",
+    "asset_source": "Caminandes 3: Llamigos (Blender Studio)",
+    "asset_license": "CC-BY-4.0"
   },
   {
     "scene_id": 32,
@@ -856,12 +971,16 @@
     "fps": 24,
     "duration_s": 30.0,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       960,
       540
-    ]
+    ],
+    "asset_subset": "blender_studio",
+    "asset_source": "The Daily Dweebs (Blender Studio)",
+    "asset_license": "CC-BY-4.0"
   },
   {
     "scene_id": 33,
@@ -883,12 +1002,16 @@
     "fps": 24,
     "duration_s": 22.75,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       960,
       540
-    ]
+    ],
+    "asset_subset": "blender_studio",
+    "asset_source": "Sprite Fright (Blender Studio)",
+    "asset_license": "CC-BY-4.0"
   },
   {
     "scene_id": 34,
@@ -910,12 +1033,15 @@
     "fps": 30,
     "duration_s": 14.0,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       1280,
       720
-    ]
+    ],
+    "asset_subset": "research_eval_only",
+    "asset_license": "Evaluation-Only (Non-Commercial Research; No AI Training)"
   },
   {
     "scene_id": 35,
@@ -937,12 +1063,16 @@
     "fps": 24,
     "duration_s": 11.5,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       960,
       540
-    ]
+    ],
+    "asset_subset": "blender_studio",
+    "asset_source": "Caminandes 3: Llamigos (Blender Studio)",
+    "asset_license": "CC-BY-4.0"
   },
   {
     "scene_id": 36,
@@ -964,12 +1094,16 @@
     "fps": 24,
     "duration_s": 19.71,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       960,
       540
-    ]
+    ],
+    "asset_subset": "blender_studio",
+    "asset_source": "Wing It! (Blender Studio)",
+    "asset_license": "CC-BY-4.0"
   },
   {
     "scene_id": 37,
@@ -991,12 +1125,16 @@
     "fps": 24,
     "duration_s": 22.96,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       960,
       540
-    ]
+    ],
+    "asset_subset": "blender_studio",
+    "asset_source": "Wing It! (Blender Studio)",
+    "asset_license": "CC-BY-4.0"
   },
   {
     "scene_id": 38,
@@ -1018,12 +1156,15 @@
     "fps": 30,
     "duration_s": 23.8,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       1280,
       720
-    ]
+    ],
+    "asset_subset": "research_eval_only",
+    "asset_license": "Evaluation-Only (Non-Commercial Research; No AI Training)"
   },
   {
     "scene_id": 39,
@@ -1045,12 +1186,15 @@
     "fps": 30,
     "duration_s": 28.0,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       1280,
       720
-    ]
+    ],
+    "asset_subset": "research_eval_only",
+    "asset_license": "Evaluation-Only (Non-Commercial Research; No AI Training)"
   },
   {
     "scene_id": 40,
@@ -1072,12 +1216,15 @@
     "fps": 30,
     "duration_s": 13.7,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       1280,
       720
-    ]
+    ],
+    "asset_subset": "research_eval_only",
+    "asset_license": "Evaluation-Only (Non-Commercial Research; No AI Training)"
   },
   {
     "scene_id": 41,
@@ -1099,12 +1246,15 @@
     "fps": 24,
     "duration_s": 13.0,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       1920,
       1080
-    ]
+    ],
+    "asset_subset": "research_eval_only",
+    "asset_license": "Evaluation-Only (Non-Commercial Research; No AI Training)"
   },
   {
     "scene_id": 42,
@@ -1126,12 +1276,15 @@
     "fps": 24,
     "duration_s": 10.42,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       2560,
       2560
-    ]
+    ],
+    "asset_subset": "research_eval_only",
+    "asset_license": "Evaluation-Only (Non-Commercial Research; No AI Training)"
   },
   {
     "scene_id": 43,
@@ -1153,12 +1306,15 @@
     "fps": 24,
     "duration_s": 12.0,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       1920,
       1080
-    ]
+    ],
+    "asset_subset": "research_eval_only",
+    "asset_license": "Evaluation-Only (Non-Commercial Research; No AI Training)"
   },
   {
     "scene_id": 44,
@@ -1180,12 +1336,15 @@
     "fps": 24,
     "duration_s": 12.96,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       540,
       960
-    ]
+    ],
+    "asset_subset": "research_eval_only",
+    "asset_license": "Evaluation-Only (Non-Commercial Research; No AI Training)"
   },
   {
     "scene_id": 45,
@@ -1207,12 +1366,15 @@
     "fps": 24,
     "duration_s": 15.0,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       1920,
       1080
-    ]
+    ],
+    "asset_subset": "research_eval_only",
+    "asset_license": "Evaluation-Only (Non-Commercial Research; No AI Training)"
   },
   {
     "scene_id": 46,
@@ -1234,12 +1396,15 @@
     "fps": 24,
     "duration_s": 5.67,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       1080,
       1920
-    ]
+    ],
+    "asset_subset": "research_eval_only",
+    "asset_license": "Evaluation-Only (Non-Commercial Research; No AI Training)"
   },
   {
     "scene_id": 47,
@@ -1261,12 +1426,15 @@
     "fps": 30,
     "duration_s": 16.67,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       1280,
       720
-    ]
+    ],
+    "asset_subset": "research_eval_only",
+    "asset_license": "Evaluation-Only (Non-Commercial Research; No AI Training)"
   },
   {
     "scene_id": 48,
@@ -1288,12 +1456,15 @@
     "fps": 24,
     "duration_s": 13.0,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       1920,
       1080
-    ]
+    ],
+    "asset_subset": "research_eval_only",
+    "asset_license": "Evaluation-Only (Non-Commercial Research; No AI Training)"
   },
   {
     "scene_id": 49,
@@ -1315,12 +1486,15 @@
     "fps": 24,
     "duration_s": 16.0,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       1920,
       1080
-    ]
+    ],
+    "asset_subset": "research_eval_only",
+    "asset_license": "Evaluation-Only (Non-Commercial Research; No AI Training)"
   },
   {
     "scene_id": 50,
@@ -1342,11 +1516,14 @@
     "fps": 24,
     "duration_s": 20.0,
     "conditions": [
-      "without_assets"
+      "without_assets",
+      "with_assets"
     ],
     "resolution": [
       1920,
       1080
-    ]
+    ],
+    "asset_subset": "research_eval_only",
+    "asset_license": "Evaluation-Only (Non-Commercial Research; No AI Training)"
   }
 ]

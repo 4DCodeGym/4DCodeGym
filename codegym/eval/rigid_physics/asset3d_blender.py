@@ -49,7 +49,7 @@ def is_fx_helper(obj) -> bool:
 
 
 def is_default_cube_placeholder(obj) -> bool:
-    """Exact placeholder check aligned with asset3d-eval role47/scan.py."""
+    """Exact placeholder check for degenerate or unmodeled meshes."""
     if obj.type != "MESH" or obj.material_slots or obj.modifiers:
         return False
     g = obj.data
@@ -88,7 +88,7 @@ def partition_roles_and_scene(scene, sid):
       Tier 1: Explicit ROLE_* collections (per for-zixu.html collection ownership).
       Tier 2: Active rigid bodies / animated rigid subjects (excluding FX dust/clouds).
       Tier 3: Multi-frame motion delta fallback only if Tier 1 & 2 find nothing.
-    Also counts staged-offscreen role objects (e.g. #57 marbles hidden at frame 1 but entering later).
+    Also counts staged-offscreen role objects (e.g. #47 marbles hidden at frame 1 but entering later).
     """
     all_meshes = [
         o for o in scene.objects
@@ -114,7 +114,7 @@ def partition_roles_and_scene(scene, sid):
     if role_set:
         tier = "Tier1_RoleCollection"
     else:
-        # Include meshes with active rigid body, direct action, OR parent/armature animation (e.g. #59 trebuchet rig)
+        # Include meshes with active rigid body, direct action, OR parent/armature animation (e.g. #49 trebuchet rig)
         def _has_anim_ancestor(obj):
             cur = obj
             for _ in range(6):
@@ -343,7 +343,7 @@ def analyze_mesh_group(objs, depsgraph, max_polys_per_obj=1800, collect_per_obj=
                         overlap_pairs += 1
 
     # Compute individual item median dimensions (NEVER total group bbox!)
-    # Filter out microscopic hardware fasteners (<1cm, e.g. 0.7mm wire crimps on #58 cradle) if larger hero bodies exist.
+    # Filter out microscopic hardware fasteners (<1cm, e.g. 0.7mm wire crimps on #48 cradle) if larger hero bodies exist.
     sig_dims = sorted(o["max_dim"] for o in per_objects if o["max_dim"] >= 0.01)
     ind_max_dims = sig_dims if sig_dims else sorted(o["max_dim"] for o in per_objects if o["max_dim"] > 0)
     ind_median_dim = round(ind_max_dims[len(ind_max_dims) // 2], 4) if ind_max_dims else 0.0

@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="Code License" src="https://img.shields.io/badge/Code%20License-Apache%202.0-blue.svg"></a>
-  <a href="#dataset"><img alt="Data License" src="https://img.shields.io/badge/Dataset-CC--BY--4.0%20%2F%20Eval--Only-blue.svg"></a>
+  <a href="#dataset--open-source-scope"><img alt="Data License" src="https://img.shields.io/badge/Dataset-CC--BY--4.0%20%2F%20Eval--Only-blue.svg"></a>
   <a href="docs/EVALUATION.md"><img alt="Blender" src="https://img.shields.io/badge/Blender-5.2.2-EA7600.svg?logo=blender&logoColor=white"></a>
   <a href="docs/HARNESS.md"><img alt="Harbor" src="https://img.shields.io/badge/Harbor-Schema%201.4-6366f1.svg"></a>
   <a href="#citation"><img alt="Paper" src="https://img.shields.io/badge/Paper-Coming%20Soon-b91c1c.svg?logo=arxiv&logoColor=white"></a>
@@ -48,13 +48,13 @@ Every submission is a real, editable Blender `.blend` scene plus rendered `.mp4`
 <table width="100%">
   <tr>
     <td width="33.3%" align="center">
-      <b>T2V</b> · <a href="https://www.4dcodegym.site/#cases/17">Fetch the Branch</a><br>
+      <b>T2V</b> · <a href="https://www.4dcodegym.site/#cases/27">Fetch the Branch</a><br>
       <sub>Claude Opus 5.6</sub>
       <br><br>
       <img src="docs/assets/showcase-t2v-fetch.webp" alt="T2V Fetch the Branch by Claude Opus 5.6" width="100%">
     </td>
     <td width="33.3%" align="center">
-      <b>S2V</b> · <a href="https://www.4dcodegym.site/#cases/2">Cliffside Chase &amp; Ascent</a><br>
+      <b>S2V</b> · <a href="https://www.4dcodegym.site/#cases/1">Cliffside Chase &amp; Ascent</a><br>
       <sub>Claude Opus 5.6</sub>
       <br><br>
       <img src="docs/assets/showcase-s2v-cliff.webp" alt="S2V Cliffside Chase and Ascent by Claude Opus 5.6" width="100%">
@@ -134,6 +134,48 @@ When static 3D assets or character rigs are supplied upfront, 3D modeling tracks
 | 11 | **Qwen4 Max** | **25.30** | 29.97 | 44.6/30.3/14.4 | 47.27 | +1.39 |
 | 12 | **HY4** | **23.35** | 25.56 | 41.9/29.5/11.7 | 33.75 | +1.51 |
 
+</details>
+
+<details>
+<summary><b>View Blender Studio Subset Leaderboard (<code>blender_studio</code> · 27 CC-BY Scenes)</b></summary>
+
+<br>
+
+Standalone leaderboard on the **27 Cinematic 4D scenes** derived from 13 CC-BY Blender Studio Open Movies (`subsets/blender_studio.json` in [`4DCodeGym/4DCodeGym-Dataset`](https://huggingface.co/datasets/4DCodeGym/4DCodeGym-Dataset)).
+
+#### From Scratch (`without_assets`)
+
+| # | Model | Comp. | 4D | T2V/S2V/V2V | Char | Scene |
+|---:|---|---:|---:|:---:|---:|---:|
+| 1 | **Claude Opus 5.6** | **53.81** | **53.06** | 69.5/55.2/39.4 | **55.31** | **53.31** |
+| 2 | **GPT-6.3 Astra** | 50.13 | 48.21 | 63.5/50.9/34.8 | 52.50 | 50.33 |
+| 3 | **GPT-6.2 Sol** | 46.83 | 42.61 | 59.4/44.7/28.7 | 51.38 | 47.90 |
+| 4 | **Gemini Neon** | 38.31 | 38.66 | 58.3/40.2/23.4 | 39.01 | 37.16 |
+| 5 | **Gemini Helium** | 34.80 | 32.93 | 58.3/29.1/19.0 | 34.50 | 37.58 |
+| 6 | **MiniMax M4** | 34.61 | 34.89 | 53.7/37.4/19.5 | 33.79 | 35.06 |
+| 7 | **DeepSeek V4.1 Flash** | 33.68 | 32.12 | 53.1/31.9/17.6 | 32.46 | 36.99 |
+| 8 | **Kimi K3.1 Pro** | 29.38 | 24.22 | 46.1/24.2/8.9 | 32.33 | 33.31 |
+| 9 | **GLM 5.4** | 28.49 | 30.29 | 51.3/31.0/15.0 | 25.53 | 29.03 |
+| 10 | **Seed Evolving** | 27.24 | 26.92 | 44.1/29.5/12.2 | 24.86 | 30.05 |
+| 11 | **Qwen4 Max** | 24.94 | 28.08 | 51.6/27.9/11.8 | 20.25 | 25.45 |
+| 12 | **HY4** | 20.33 | 21.21 | 44.5/19.3/6.8 | 16.45 | 23.04 |
+
+#### With Supplied Assets (`with_assets`)
+
+| # | Model | 4D Motion | T2V/S2V/V2V |
+|---:|---|---:|:---:|
+| 1 | **Claude Opus 5.6** | **51.43** | 62.9/53.1/44.1 |
+| 2 | **GPT-6.3 Astra** | 47.80 | 56.7/56.6/34.5 |
+| 3 | **GPT-6.2 Sol** | 42.94 | 53.4/49.9/30.7 |
+| 4 | **Gemini Neon** | 41.98 | 51.5/50.3/28.9 |
+| 5 | **Gemini Helium** | 34.22 | 49.2/40.0/20.9 |
+| 6 | **MiniMax M4** | 31.66 | 50.1/37.4/17.3 |
+| 7 | **GLM 5.4** | 30.54 | 48.8/37.1/14.8 |
+| 8 | **DeepSeek V4.1 Flash** | 29.49 | 45.6/35.6/15.4 |
+| 9 | **Seed Evolving** | 28.22 | 46.3/33.2/14.2 |
+| 10 | **Kimi K3.1 Pro** | 24.14 | 44.1/25.7/12.6 |
+| 11 | **Qwen4 Max** | 20.76 | 37.3/25.1/8.1 |
+| 12 | **HY4** | 19.61 | 35.0/25.9/5.6 |
 </details>
 
 > Explore full per-modality slices, cost-efficiency Pareto curves, and side-by-side 12-model videos on the **[Interactive Leaderboard](https://www.4dcodegym.site/#leaderboard)**.
@@ -224,17 +266,25 @@ python codegym.py score-physics \
 
 ## Dataset & Open-Source Scope
 
-4DCodeGym benchmarks coding agents across **100 tasks** (**50 scenes × 2 settings**: `without_assets` from scratch and `with_assets` with supplied static 3D assets). To ensure transparent evaluation while respecting third-party 3D asset licenses, the public release scope is structured as follows:
+4DCodeGym benchmarks coding agents across **100 tasks** (**50 scenes × 2 settings**: `without_assets` from scratch and `with_assets` with supplied static 3D assets). All 50 scenes and rubrics are hosted on Hugging Face ([`4DCodeGym/4DCodeGym-Dataset`](https://huggingface.co/datasets/4DCodeGym/4DCodeGym-Dataset)) with clear subset separation:
 
-- **Open-Sourced Code & Rubrics (GitHub + Hugging Face)**: Complete automated evaluation suite, C++17 geometry & frustum probes, Harbor 1.4 exporter, official leaderboard results for all **100 tasks**, and per-scene white-box rubrics.
-- **Public Task Inputs (Hugging Face — [`4DCodeGym/4DCodeGym-Dataset`](https://huggingface.co/datasets/4DCodeGym/4DCodeGym-Dataset))**: Full English `without_assets` task prompts & contracts across all 50 scenes, plus evaluation-only reference media (V2V reference clips and S2V storyboards).
-- **Third-Party 3D Source Assets (Not Redistributed)**: This repository does **not** publicly redistribute any complete third-party 3D models, textures, or character rigs.
+- **Open-Sourced Code & Rubrics (GitHub + Hugging Face)**: Complete automated evaluation suite, C++17 geometry & frustum probes, Harbor 1.4 exporter, official leaderboard results for all **100 tasks** (plus standalone **Blender Studio 27-scene** subset leaderboard), and per-scene white-box rubrics.
+- **All 50 Scenes (`without_assets`)**: Full English from-scratch task prompts & contracts across all 50 scenes, plus evaluation-only reference media (V2V reference clips and S2V storyboards).
+- **Blender Studio Open-Asset Subset (`subsets/blender_studio.json` · 27 CC-BY Scenes · ~20 GB)**: Full static `scene.blend` packages, English `with_assets` prompts, and contracts derived from 13 CC-BY Blender Studio Open Movies.
+- **Additional Evaluation-Only Assets (`subsets/research_eval_only.json` · 23 Scenes · ~23 GB)**: Static `scene.blend` packages for the remaining 13 Cinematic 4D and 10 Prop Dynamics scenes, provided strictly for **non-commercial academic evaluation only** (no AI training, no commercial use or redistribution; prompt takedown available upon rights-holder request).
 
-> **Data License Note:** Benchmark prompts, metadata, and white-box rubrics are released under **CC-BY-4.0**. Reference clips and storyboard frames are provided strictly for **evaluation only (no AI model training)** and remain subject to the original terms of underlying third-party works.
+> **Data License Note:** Benchmark prompts, metadata, and white-box rubrics are released under **CC-BY-4.0**. Static `scene.blend` assets in `subsets/blender_studio.json` remain under **CC-BY-3.0 / CC-BY-4.0** (© Blender Foundation, `studio.blender.org`). Assets in `subsets/research_eval_only.json` and non-CC-BY reference media are strictly **Evaluation-Only (no AI training, no commercial use or redistribution)**.
 
 Download the public benchmark dataset with:
 
 ```bash
+# Lightweight download (all 50 scenes prompts, rubrics, and reference media — skips large .blend files)
+python scripts/fetch_dataset.py --out-dir ./dataset --without-assets-only
+
+# Download ONLY the 27-scene CC-BY Blender Studio Open-Asset Subset (~20 GB)
+python scripts/fetch_dataset.py --out-dir ./dataset --subset blender_studio
+
+# Full download (all 50 scenes including all with_assets/scene.blend, ~43 GB)
 python scripts/fetch_dataset.py --out-dir ./dataset
 ```
 

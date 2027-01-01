@@ -67,13 +67,12 @@ Evaluated deterministically on scenes `#41`--`#50` (`10` V2V scenes) via `codegy
   - Cinema `without_assets` (39 scenes with 3D assets): $0.40 \cdot S_{\text{4D}} + 0.30 \cdot R_{\text{tot}} + 0.30 \cdot S_{\text{tot}}$.
   - Cinema `with_assets` and motion-only scene `#40`: $S_{\text{4D}}$.
   - Prop Dynamics (`#41`--`#50`): $S_{\text{rigid}}$.
-- **Composite (Excl. Rigid)** averages over the 40 cinema scenes (`80` conditions); **Composite (Incl. Rigid)** averages over all 50 scenes (`100` conditions).
+- `without_assets` and `with_assets` are reported separately: **Comp. (Excl.)** averages over the 40 cinema scenes (`#01`--`#40`); **Comp. (Incl.)** averages over all 50 scenes (`#01`--`#50`).
+- **Prop Dynamics CLI 3D-asset blend option**: Official leaderboard `Rigid` scores use deterministic $S_{\text{rigid}}$ (`--no-3d`). When running `codegym.py score-physics` locally on `without_assets` without `--no-3d`, `codegym/eval/rigid_physics/asset3d_eval.py` optionally blends $0.40 \cdot S_{\text{4D}} + 0.30 \cdot S_{\text{Entity 3D}} + 0.30 \cdot S_{\text{Scene 3D}}$.
 
+---
 
-## Prop Dynamics (`#41–#50`) Asset-Condition Scoring
-- **`with_assets`**: Scored **100%** on deterministic 4D physics simulation & video alignment (`s4d`, 0–100).
-- **`without_assets`**: Scored as a composite combining 4D physics and 3D asset modeling (`codegym/eval/rigid_physics/asset3d_eval.py`):
-  $$\text{PropDynamics}_{\text{without}} = 0.40 \cdot S_{\text{4D}} + 0.30 \cdot S_{\text{Entity 3D}} + 0.30 \cdot S_{\text{Scene 3D}}$$
+## 6. Design Notes
 
 ### Why T2V `with_assets` Enables the DINOv2 Nearest-Neighbor Gate
 On T2V `without_assets`, there is no reference imagery or supplied 3D asset, so `F_vis = 1.0`. On T2V `with_assets`, static 3D assets/rigs are supplied upfront; enabling the nearest-neighbor DINOv2 visual gate (`sqrt(DINO_nn / 100)`) ensures agents actually incorporate and render the provided assets rather than discarding or replacing them with trivial geometry.

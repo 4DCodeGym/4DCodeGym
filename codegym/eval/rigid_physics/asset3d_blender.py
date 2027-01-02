@@ -38,6 +38,14 @@ SCENE_ROLE_COLS = {
     "s48": ["ROLE_left", "ROLE_right", "PROP_end_balls"],
     "s49": ["ROLE_stone", "ROLE_launcher", "PROP_boulder", "PROP_trebuchet"],
     "s50": ["ROLE_row", "ROLE_first", "ROLE_second", "ROLE_lever"],
+    "s51": [
+        "ROLE_pendulum", "ROLE_pallet", "ROLE_escape_wheel", "ROLE_latch", "ROLE_striker", "ROLE_bell",
+        "PROP_pendulum", "PROP_anchor_pallet", "PROP_escape_wheel", "PROP_release_latch", "PROP_striker_ball", "PROP_chime_bell",
+    ],
+    "s52": [
+        "ROLE_driver_ball", "ROLE_bucket", "ROLE_drawbridge", "ROLE_relay_ball", "ROLE_pins",
+        "PROP_driver_ball", "PROP_counterweight_bucket", "PROP_drawbridge_leaf", "PROP_relay_ball", "PROP_target_pins",
+    ],
 }
 
 FX_KEYWORDS = ("dust", "smoke", "fog", "mist", "particle", "volume", "cloud", "sunlight")

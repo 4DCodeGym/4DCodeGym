@@ -14,7 +14,7 @@ def compute_task_composite(
 ) -> float:
     """Compute a single task condition composite score in [0, 100].
 
-    - Prop Dynamics (#41-#50): prop_dynamics score (100%).
+    - Prop Dynamics (#41-#52): prop_dynamics score (100%).
     - Cinema without assets (with 3D evaluation): 0.40 * motion + 0.30 * role + 0.30 * scene.
     - Cinema with assets or motion-only (#40): motion score (100%).
     """

@@ -1525,5 +1525,67 @@
     ],
     "asset_subset": "research_eval_only",
     "asset_license": "Evaluation-Only (Non-Commercial Research; No AI Training)"
+  },
+  {
+    "scene_id": 51,
+    "slug": "scene_51_escapement_chime_release",
+    "title": "Anchor escapement & cam chime release",
+    "brief": "A swinging brass pendulum drives an anchor pallet that meter-steps a toothed escape wheel; on the fourth tooth advance, a cam lug trips a latch to drop a steel striker sphere down a curved chute into a bronze bell.",
+    "domain": "Mecha & Props",
+    "action_class": "Contraptions",
+    "modality": "V2V",
+    "track": "prop_dynamics",
+    "motion_only": false,
+    "complexity": {
+      "event": 4,
+      "camera": 2,
+      "shots": 1
+    },
+    "shots": 1,
+    "frames": 240,
+    "fps": 24,
+    "duration_s": 10.0,
+    "conditions": [
+      "without_assets",
+      "with_assets"
+    ],
+    "resolution": [
+      1280,
+      720
+    ],
+    "asset_subset": "open_cc_by",
+    "asset_source": "4DCodeGym Community Physics Mechanisms (CC-BY-4.0)",
+    "asset_license": "CC-BY-4.0"
+  },
+  {
+    "scene_id": 52,
+    "slug": "scene_52_counterweight_drawbridge_cascade",
+    "title": "Counterweight drawbridge & dual-ball momentum relay",
+    "brief": "A heavy steel sphere rolls down an upper trestle ramp into a suspended counterweight bucket that hoists a hinged wooden drawbridge, closing a gap in time for a timed brass sphere to cross and topple a three-pin target triad.",
+    "domain": "Mecha & Props",
+    "action_class": "Contraptions",
+    "modality": "V2V",
+    "track": "prop_dynamics",
+    "motion_only": false,
+    "complexity": {
+      "event": 4,
+      "camera": 2,
+      "shots": 1
+    },
+    "shots": 1,
+    "frames": 288,
+    "fps": 24,
+    "duration_s": 12.0,
+    "conditions": [
+      "without_assets",
+      "with_assets"
+    ],
+    "resolution": [
+      1280,
+      720
+    ],
+    "asset_subset": "open_cc_by",
+    "asset_source": "4DCodeGym Community Physics Mechanisms (CC-BY-4.0)",
+    "asset_license": "CC-BY-4.0"
   }
 ]

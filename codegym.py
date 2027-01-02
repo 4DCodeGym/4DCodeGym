@@ -415,8 +415,8 @@ def build_parser() -> argparse.ArgumentParser:
     cp.add_argument("--blender", help="Explicit path to Blender binary")
     cp.set_defaults(func=cmd_check_submission)
 
-    pp = sub.add_parser("score-physics", help="Score a Prop Dynamics (#41-#50) submission")
-    pp.add_argument("--scene", required=True, help="Scene ID (41..50 or s41..s50)")
+    pp = sub.add_parser("score-physics", help="Score a Prop Dynamics (#41-#52) submission")
+    pp.add_argument("--scene", required=True, help="Scene ID (41..52 or s41..s52)")
     pp.add_argument("--blend", required=True, help="Path to submission.blend")
     pp.add_argument("--video", help="Path to answer.mp4")
     pp.add_argument("--ref-video", help="Optional V2V reference .mp4 for video alignment checks")
@@ -442,7 +442,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     s3 = sub.add_parser("score-3d", help="Run 3D Character & Scene engineering + optional VLM visual evaluation")
     s3.add_argument("--blend", required=True, help="Path to submission.blend")
-    s3.add_argument("--scene", default=None, help="Optional scene ID (1..40) to score against HF ref_3d_stats.json")
+    s3.add_argument("--scene", default=None, help="Optional scene ID (1..52) to score against HF ref_3d_stats.json")
     s3.add_argument("--dataset-dir", default="dataset", help="Path to local Hugging Face dataset directory")
     s3.add_argument("--role-frame", type=int, default=1, help="Frame to evaluate character meshes")
     s3.add_argument("--scene-frames", default="1,50,100", help="Fallback comma-separated keyframes when --scene is omitted")
@@ -455,7 +455,7 @@ def build_parser() -> argparse.ArgumentParser:
     eh = sub.add_parser("export-harbor", help="Export scenes as Harbor (schema_version 1.4) task directories")
     eh.add_argument("--out", required=True, help="Output directory for Harbor task folders")
     eh.add_argument("--dataset-dir", default=None, help="Optional local Hugging Face dataset dir for full TASK.md prompts")
-    eh.add_argument("--scenes", default=None, help="Comma-separated scene IDs (default: all 50 scenes)")
+    eh.add_argument("--scenes", default=None, help="Comma-separated scene IDs (default: all 52 scenes)")
     eh.add_argument("--condition", default="without_assets", choices=["without_assets", "with_assets"])
     eh.add_argument("--timeout", type=int, default=18000, help="Agent timeout in seconds (default: 18000)")
     eh.add_argument("--cpus", type=int, default=16, help="Sandbox vCPU count in task.toml (default: 16; official eval up to 64)")

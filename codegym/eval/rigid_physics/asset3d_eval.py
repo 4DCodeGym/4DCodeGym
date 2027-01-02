@@ -31,6 +31,8 @@ RIGID_ENTITY_SPECS: Dict[str, Dict[str, Any]] = {
     "s48": {"min_parts": 2, "multi_body": True, "desc": "Left and right equal-diameter pendulum steel spheres"},
     "s49": {"min_parts": 2, "multi_body": False, "desc": "Launched boulder + wooden counterweight trebuchet"},
     "s50": {"min_parts": 32, "multi_body": True, "desc": "30 dominoes + metal sphere + glass ball + lever arm"},
+    "s51": {"min_parts": 6, "multi_body": True, "desc": "Brass pendulum + anchor pallet + toothed escape wheel + release latch + steel striker sphere + bronze bell"},
+    "s52": {"min_parts": 7, "multi_body": True, "desc": "Steel driver sphere + counterweight bucket + hinged drawbridge leaf + brass relay sphere + 3 target pins"},
 }
 
 

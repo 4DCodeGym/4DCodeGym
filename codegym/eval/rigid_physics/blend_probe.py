@@ -1,4 +1,4 @@
-"""Headless Blender 3D rigid-body physics probe for scenes #41-#50."""
+"""Headless Blender 3D rigid-body physics probe for scenes #41-#52."""
 import bpy
 import json
 import math
@@ -766,7 +766,15 @@ def evaluate_physics(scene_id, sc, track_data):
     ))
 
     # 7. Rolling spin direction detector (u09): Signed Rolling Direction & No-Slip Coupling (Shared across rolling scenes!)
-    if fam in ("bounce_roll_impact", "multi_ball_groove", "bowling_cascade", "marble_track", "rube_goldberg"):
+    if fam in (
+        "bounce_roll_impact",
+        "multi_ball_groove",
+        "bowling_cascade",
+        "marble_track",
+        "rube_goldberg",
+        "escapement_chime",
+        "drawbridge_relay",
+    ):
         rollers = [d for d in dyn if d["sphericity"] >= 0.68 and d["roll_frames"] >= 3]
         if not rollers and hero is not None and hero["roll_frames"] >= 3 and fam in ("bounce_roll_impact", "bowling_cascade"):
             rollers = [hero]
@@ -779,6 +787,25 @@ def evaluate_physics(scene_id, sc, track_data):
             worst_zsp = float(max(zsp_vals))
             worst_neg = float(max(neg_vals))
             med_cos = float(np.median(cos_vals)) if cos_vals else -1.0
+            # For escapement_chime, also fold in toothed escape wheel unidirectional stepping integrity
+            if fam == "escapement_chime":
+                dyn_map_u09 = {d["name"]: d for d in dyn}
+                ew_list = [dyn_map_u09[n] for n in track_data.get("bound", {}).get("escape_wheel", []) if n in dyn_map_u09]
+                if ew_list:
+                    ew = ew_list[0]
+                    om_ew = ew["omega_vecs"]
+                    if len(om_ew) >= 4:
+                        dom_ax = int(np.argmax(np.sum(np.abs(om_ew), axis=0)))
+                        sig = om_ew[:, dom_ax]
+                        net_sign = 1.0 if float(np.sum(sig)) >= 0.0 else -1.0
+                        act_sig = sig[np.abs(sig) > 0.15]
+                        if len(act_sig) == 0:
+                            worst_zsp = max(worst_zsp, 1.0)
+                        else:
+                            ew_rev = float(np.mean((act_sig * net_sign) < -0.15))
+                            worst_neg = max(worst_neg, ew_rev)
+                            if ew_rev > 0.40:
+                                med_cos = min(med_cos, -0.35)
             # Strict signed rolling rule: must spin (zsp < 0.65), align forward (cos >= 0.40), minimal backward frames (neg <= 0.28)
             roll_dir_ok = (worst_zsp < 0.65) and (med_cos >= 0.40) and (worst_neg <= 0.28)
             items.append(make_item(
@@ -791,7 +818,7 @@ def evaluate_physics(scene_id, sc, track_data):
                 raw_score=round(med_cos, 4),
             ))
 
-    # 8. Multi-body kinematic continuity detector (u10): Multi-Body Teleport, Projectile Zig-Zag & Post-Rest Re-Hop (ALL 10 SCENES!)
+    # 8. Multi-body kinematic continuity detector (u10): Multi-Body Teleport, Projectile Zig-Zag & Post-Rest Re-Hop (ALL 12 SCENES!)
     if dyn:
         # Cluster rigidly-locked sub-parts so internal swirl/stripe sub-meshes don't trigger false spikes
         indep_clusters = _cluster_independent_bodies(dyn[:30], rel_std_thr=0.03)
@@ -799,12 +826,13 @@ def evaluate_physics(scene_id, sc, track_data):
         # 8a. Multi-body teleport (any independent dynamic body jumping abruptly)
         thr_mb = 14.0 if cfg.get("speed_ramp") else 8.0
         jump_bodies = [d for d in indep_reps if d["spike_ratio"] > thr_mb and d["max_step_m"] > max(0.20, 2.5 * d["radius_m"])]
-        # 8b. Post-rest unprovoked re-hop (exclude periodic Newton's cradle, bowling bounces, AND speed-ramp slow-mo!)
-        rehop_bodies = (
-            [d for d in indep_reps if d["rehop"]]
-            if (fam not in ("newtons_cradle", "bowling_cascade") and not cfg.get("speed_ramp"))
-            else []
-        )
+        # 8b. Post-rest unprovoked re-hop (exclude periodic oscillators, bowling bounces, speed-ramp, and late-gated targets prior to first activation!)
+        if fam in ("newtons_cradle", "bowling_cascade", "escapement_chime") or cfg.get("speed_ramp"):
+            rehop_bodies = []
+        elif fam == "drawbridge_relay":
+            rehop_bodies = [d for d in indep_reps if d["rehop"] and d["act_idx"] < (len(d["speeds"]) // 2)]
+        else:
+            rehop_bodies = [d for d in indep_reps if d["rehop"]]
         # 8c. Projectile mid-air zig-zag (mean_turn > 42 deg on main flying hero in #44 / #49)
         zigzag_deg = hero["mean_turn_deg"] if (hero and fam in ("fracture_speedramp", "trebuchet_ballistic")) else 0.0
         zigzag_bad = zigzag_deg > 42.0
@@ -833,8 +861,33 @@ def evaluate_physics(scene_id, sc, track_data):
         ))
 
     # 9. Contact-before-motion causality detector (u11): Strict Contact-Before-Motion Causality (Shared across impact/chain scenes!)
-    if fam in ("bowling_cascade", "tower_collapse", "domino_edge_drop", "newtons_cradle", "rube_goldberg") and len(dyn) >= 2:
+    if fam in (
+        "bowling_cascade",
+        "tower_collapse",
+        "domino_edge_drop",
+        "newtons_cradle",
+        "rube_goldberg",
+        "escapement_chime",
+        "drawbridge_relay",
+    ) and len(dyn) >= 2:
         prem_cnt, chk_cnt, worst_gap = 0, 0, 0.0
+        dyn_by_name_u11 = {d["name"]: d for d in dyn}
+        bound_u11 = track_data.get("bound", {})
+
+        def _bound_dyn(role_key):
+            return [dyn_by_name_u11[n] for n in bound_u11.get(role_key, []) if n in dyn_by_name_u11]
+
+        def _onset_idx(b):
+            sp = b["speeds"]
+            om_m = np.linalg.norm(b["omega_vecs"], axis=1) if len(b["omega_vecs"]) else np.zeros(0)
+            pk_v = float(np.max(sp)) if len(sp) else 0.0
+            pk_w = float(np.max(om_m)) if len(om_m) else 0.0
+            if pk_v > 0.06:
+                return next((i for i, v in enumerate(sp) if v > max(0.025, 0.15 * pk_v)), 0)
+            # For pure-rotational hinges (pk_v <= 0.06), skip single-frame t=0 constraint settling if frame 1..2 is immediately stationary
+            s_i = 1 if (len(om_m) > 3 and om_m[1] < 0.05 * max(0.25, pk_w)) else 0
+            return next((i for i in range(s_i, len(om_m)) if om_m[i] > max(0.25, 0.15 * pk_w)), 0) if pk_w > 0.25 else 0
+
         if fam == "bowling_cascade":
             balls = [d for d in dyn if d["sphericity"] >= 0.72]
             pins = [d for d in dyn if d not in balls and d["path_m"] > 0.05]
@@ -870,6 +923,97 @@ def evaluate_physics(scene_id, sc, track_data):
             spheres = [d for d in dyn if d["sphericity"] >= 0.72 and d["path_m"] > 0.25]
             if spheres and len(dyn) >= 4:
                 prem_cnt, chk_cnt, worst_gap = _check_contact_before_motion(dyn, spheres)
+        elif fam == "escapement_chime":
+            ew_b = _bound_dyn("escape_wheel")
+            latch_b = _bound_dyn("latch")
+            striker_b = _bound_dyn("striker") or [d for d in dyn if d["sphericity"] >= 0.72 and d["path_m"] > 0.2]
+            bell_b = _bound_dyn("bell")
+            if latch_b and ew_b:
+                chk_cnt += 1
+                ai_l = _onset_idx(latch_b[0])
+                t_l = (latch_b[0]["frames"][min(ai_l, len(latch_b[0]["frames"]) - 1)] - f0) / fps
+                if t_l < 1.0:
+                    prem_cnt += 1
+                    worst_gap = max(worst_gap, round(1.5 / max(0.05, t_l), 2))
+            if striker_b:
+                chk_cnt += 1
+                st = striker_b[0]
+                ai_s = _onset_idx(st)
+                t_s = (st["frames"][min(ai_s, len(st["frames"]) - 1)] - f0) / fps
+                if latch_b:
+                    ai_l = _onset_idx(latch_b[0])
+                    if ai_s < max(1, ai_l - 1) or t_s < 1.0:
+                        prem_cnt += 1
+                        worst_gap = max(worst_gap, round(float(max(2, ai_l - ai_s + 2)), 2))
+                elif t_s < 1.0:
+                    prem_cnt += 1
+                    worst_gap = max(worst_gap, 3.5)
+            if striker_b and bell_b:
+                chk_cnt += 1
+                st, bl = striker_b[0], bell_b[0]
+                ai_b = _onset_idx(bl)
+                m_sb = min(len(st["pos"]), len(bl["pos"]))
+                if m_sb >= 3:
+                    hi = min(m_sb, ai_b + 2)
+                    d_bef = float(np.min(np.linalg.norm(st["pos"][:hi] - bl["pos"][:hi], axis=1)))
+                    c_sc = max(0.06, st["radius_m"] + bl["radius_m"])
+                    if ai_b == 0 or d_bef > 2.6 * c_sc:
+                        prem_cnt += 1
+                        worst_gap = max(worst_gap, round(max(2.8, d_bef / c_sc), 2))
+        elif fam == "drawbridge_relay":
+            drv_b = _bound_dyn("driver_ball")
+            bkt_b = _bound_dyn("bucket")
+            brg_b = _bound_dyn("drawbridge")
+            rel_b = _bound_dyn("relay_ball")
+            pins_b = _bound_dyn("pins")
+            if bkt_b:
+                chk_cnt += 1
+                bkt = bkt_b[0]
+                ai_bkt = _onset_idx(bkt)
+                t_bkt = (bkt["frames"][min(ai_bkt, len(bkt["frames"]) - 1)] - f0) / fps
+                if drv_b:
+                    drv = drv_b[0]
+                    m_db = min(len(drv["pos"]), len(bkt["pos"]))
+                    hi = min(m_db, ai_bkt + 2)
+                    d_bef = float(np.min(np.linalg.norm(drv["pos"][:hi] - bkt["pos"][:hi], axis=1))) if hi > 0 else 1e9
+                    c_sc = max(0.08, drv["radius_m"] + bkt["radius_m"])
+                    if ai_bkt == 0 or t_bkt < 0.35 or d_bef > 2.6 * c_sc:
+                        prem_cnt += 1
+                        worst_gap = max(worst_gap, round(max(2.8, d_bef / c_sc), 2))
+                elif t_bkt < 0.35:
+                    prem_cnt += 1
+                    worst_gap = max(worst_gap, 3.5)
+            if bkt_b and brg_b:
+                chk_cnt += 1
+                ai_bkt = _onset_idx(bkt_b[0])
+                ai_brg = _onset_idx(brg_b[0])
+                t_brg = (brg_b[0]["frames"][min(ai_brg, len(brg_b[0]["frames"]) - 1)] - f0) / fps
+                if ai_brg == 0 or t_brg < 0.35 or (ai_bkt > 1 and ai_brg < ai_bkt - 1):
+                    prem_cnt += 1
+                    worst_gap = max(worst_gap, round(float(max(2.8, ai_bkt - ai_brg + 2)), 2))
+            if pins_b:
+                balls_all = rel_b or drv_b
+                for pin in pins_b[:3]:
+                    chk_cnt += 1
+                    ai_p = _onset_idx(pin)
+                    t_p = (pin["frames"][min(ai_p, len(pin["frames"]) - 1)] - f0) / fps
+                    if balls_all:
+                        d_min_bef = 1e9
+                        c_sc_best = 0.08
+                        for bl in ( balls_all + [q for q in pins_b if q["name"] != pin["name"] and _onset_idx(q) <= ai_p] ):
+                            m_bp = min(len(bl["pos"]), len(pin["pos"]))
+                            hi = min(m_bp, ai_p + 2)
+                            if hi > 0:
+                                d_cur = float(np.min(np.linalg.norm(bl["pos"][:hi] - pin["pos"][:hi], axis=1)))
+                                c_cur = max(0.06, bl["radius_m"] + pin["radius_m"])
+                                if d_cur / c_cur < d_min_bef / c_sc_best:
+                                    d_min_bef, c_sc_best = d_cur, c_cur
+                        if ai_p <= 1 or t_p < 1.2 or d_min_bef > 2.6 * c_sc_best:
+                            prem_cnt += 1
+                            worst_gap = max(worst_gap, round(max(3.0, d_min_bef / c_sc_best), 2))
+                    else:
+                        prem_cnt += 1
+                        worst_gap = max(worst_gap, 4.0)
 
         if chk_cnt > 0:
             caus_ok = (prem_cnt == 0)
@@ -1249,6 +1393,282 @@ def evaluate_physics(scene_id, sc, track_data):
                     "Wave direction consistency check", "Dot product of domino fall vector with chain progression axis", "Invariant to global orientation.", "4DCodeGym Prop Dynamics",
                     raw_score=round(cons_ratio, 4),
                 ))
+
+    elif fam == "escapement_chime":  # s51 Anchor escapement & cam chime release
+        dyn_map = {d["name"]: d for d in dyn}
+        bnd = track_data.get("bound", {})
+        pend = next((dyn_map[n] for n in bnd.get("pendulum", []) if n in dyn_map), None)
+        pallet = next((dyn_map[n] for n in bnd.get("pallet", []) if n in dyn_map), None)
+        ewheel = next((dyn_map[n] for n in bnd.get("escape_wheel", []) if n in dyn_map), None)
+        latch = next((dyn_map[n] for n in bnd.get("latch", []) if n in dyn_map), None)
+        striker = next(
+            (dyn_map[n] for n in bnd.get("striker", []) if n in dyn_map),
+            next((d for d in dyn if d["sphericity"] >= 0.72 and d["path_m"] > 0.2), None),
+        )
+        bell = next((dyn_map[n] for n in bnd.get("bell", []) if n in dyn_map), None)
+
+        # s51_p01: Pendulum & anchor pallet sustained reciprocating oscillation
+        if pend is not None and len(pend["omega_vecs"]) >= 6:
+            om_p = pend["omega_vecs"]
+            ax_p = int(np.argmax(np.sum(np.abs(om_p), axis=0)))
+            sig_p = om_p[:, ax_p]
+            sig_nz = sig_p[np.abs(sig_p) > 0.18]
+            revs = int(np.sum(np.diff(np.sign(sig_nz)) != 0)) if len(sig_nz) >= 3 else 0
+            pal_ok = True
+            pal_revs = revs
+            if pallet is not None and len(pallet["omega_vecs"]) >= 6:
+                om_a = pallet["omega_vecs"][:, ax_p]
+                anz = om_a[np.abs(om_a) > 0.15]
+                pal_revs = int(np.sum(np.diff(np.sign(anz)) != 0)) if len(anz) >= 3 else 0
+                pal_ok = pal_revs >= 3
+            p01_ok = (revs >= 4) and (pend["max_omega"] >= 0.75) and pal_ok
+            items.append(make_item(
+                f"{scene_id}_p01", "D2", "Brass pendulum and anchor pallet sustain reciprocating oscillation",
+                p01_ok,
+                f"pend_reversals={revs}, pallet_reversals={pal_revs}, peak_omega={pend['max_omega']:.2f}rad/s",
+                "pend_reversals >= 4, pallet_reversals >= 3, peak_omega >= 0.75 rad/s",
+                "Verifies periodic gravitational pendulum oscillation coupled to the anchor pallet fork.",
+                "Coupled oscillator check", "Pendulum and pallet angular velocity sign reversals", "Invariant to swing phase and orientation.", "4DCodeGym Prop Dynamics",
+            ))
+        else:
+            items.append(make_item(
+                f"{scene_id}_p01", "D2", "Brass pendulum and anchor pallet sustain reciprocating oscillation",
+                False, "pendulum_not_found", "pend_reversals >= 4",
+                "Verifies periodic gravitational pendulum oscillation coupled to the anchor pallet fork.",
+                "Coupled oscillator check", "Pendulum angular velocity", "Invariant to swing phase.", "4DCodeGym Prop Dynamics",
+            ))
+
+        # s51_p02: Escape wheel stepped unidirectional metering
+        if ewheel is not None and len(ewheel["omega_vecs"]) >= 6:
+            om_w = ewheel["omega_vecs"]
+            ax_w = int(np.argmax(np.sum(np.abs(om_w), axis=0)))
+            sig_w = om_w[:, ax_w]
+            dts_w = np.diff(ewheel["frames"]) / fps
+            m_w = min(len(sig_w), len(dts_w))
+            net_rad = abs(float(np.sum(sig_w[:m_w] * dts_w[:m_w])))
+            net_deg = math.degrees(net_rad)
+            net_sgn = 1.0 if float(np.sum(sig_w[:m_w])) >= 0.0 else -1.0
+            act_w = sig_w[np.abs(sig_w) > 0.12]
+            rev_frac = float(np.mean((act_w * net_sgn) < -0.12)) if len(act_w) else 1.0
+            om_mag_w = np.abs(sig_w[:m_w])
+            crest = float(np.max(om_mag_w) / max(0.05, float(np.median(om_mag_w)))) if len(om_mag_w) else 0.0
+            p02_ok = (net_deg >= 60.0) and (rev_frac <= 0.25) and (crest >= 1.20)
+            items.append(make_item(
+                f"{scene_id}_p02", "D4", "Toothed escape wheel advances in stepped unidirectional increments",
+                p02_ok,
+                f"net_advance_deg={net_deg:.1f}deg, reverse_pct={rev_frac*100:.0f}%, step_crest={crest:.2f}x",
+                "net_advance_deg >= 60deg, reverse_pct <= 25%, step_crest >= 1.20x",
+                "Confirms intermittent tooth-by-tooth escapement metering rather than free-spinning rotation.",
+                "State-conditioned check", "Escape wheel integrated angular advance and dwell-impulse modulation", "Decoupled from tooth count.", "4DCodeGym Prop Dynamics",
+            ))
+        else:
+            items.append(make_item(
+                f"{scene_id}_p02", "D4", "Toothed escape wheel advances in stepped unidirectional increments",
+                False, "escape_wheel_not_found", "net_advance_deg >= 60deg",
+                "Confirms intermittent tooth-by-tooth escapement metering.",
+                "State-conditioned check", "Escape wheel angular trajectory", "Decoupled from tooth count.", "4DCodeGym Prop Dynamics",
+            ))
+
+        # s51_p03: Delayed 4th-advance cam-latch release & curved-chute rolling descent
+        if striker is not None:
+            sp_s = striker["speeds"]
+            om_s = np.linalg.norm(striker["omega_vecs"], axis=1)
+            m_s = min(len(sp_s), len(om_s))
+            pk_vs = float(np.max(sp_s)) if len(sp_s) else 0.0
+            ai_s = next((i for i, v in enumerate(sp_s) if v > max(0.04, 0.15 * pk_vs)), 0)
+            t_rel_s = float((striker["frames"][min(ai_s, len(striker["frames"]) - 1)] - f0) / fps)
+            z_drop_s = striker["start_z"] - striker["end_z"]
+            mask_s = sp_s[:m_s] > 0.22
+            R_s = max(0.02, striker["radius_m"])
+            med_roll_s = float(np.median((om_s[:m_s][mask_s] * R_s) / sp_s[:m_s][mask_s])) if np.any(mask_s) else 0.0
+            latch_ok = (latch is None) or (latch["max_omega"] >= 0.35 or latch["path_m"] >= 0.015)
+            p03_ok = (t_rel_s >= 1.8) and (z_drop_s >= 0.25) and (0.45 <= med_roll_s <= 1.65) and latch_ok
+            items.append(make_item(
+                f"{scene_id}_p03", "D4", "Cam-tripped latch releases striker sphere after multi-tooth delay into rolling chute descent",
+                p03_ok,
+                f"release_t={t_rel_s:.2f}s, delta_z={z_drop_s:.2f}m, roll_ratio={med_roll_s:.2f}",
+                "release_t >= 1.8s, delta_z >= 0.25m, roll_ratio in [0.45, 1.65]",
+                "Checks gated multi-tick wait followed by gravitational chute rolling.",
+                "Causal timing & rolling check", "Striker onset timestamp, vertical drop, and no-slip ratio", "Decoupled from exact chute curvature.", "4DCodeGym Prop Dynamics",
+            ))
+        else:
+            items.append(make_item(
+                f"{scene_id}_p03", "D4", "Cam-tripped latch releases striker sphere after multi-tooth delay into rolling chute descent",
+                False, "striker_not_found", "release_t >= 1.8s and delta_z >= 0.25m",
+                "Checks gated multi-tick wait followed by gravitational chute rolling.",
+                "Causal timing & rolling check", "Striker trajectory", "Decoupled from exact chute curvature.", "4DCodeGym Prop Dynamics",
+            ))
+
+        # s51_p04: Resonant bronze bell impact momentum transfer
+        if striker is not None and bell is not None:
+            m_sb = min(len(striker["pos"]), len(bell["pos"]), len(bell["omega_vecs"]))
+            dists_sb = np.linalg.norm(striker["pos"][:m_sb] - bell["pos"][:m_sb], axis=1)
+            c_rad = max(0.06, striker["radius_m"] + bell["radius_m"])
+            d_min_sb = float(np.min(dists_sb))
+            i_hit = next((k for k, dv in enumerate(dists_sb) if float(dv) <= 1.50 * c_rad), int(np.argmin(dists_sb)))
+            om_bell = np.linalg.norm(bell["omega_vecs"][:m_sb], axis=1)
+            pre_om = float(np.max(om_bell[: max(1, i_hit - 1)])) if i_hit > 1 else 0.0
+            post_om = float(np.max(om_bell[max(0, i_hit - 1) :])) if m_sb > 0 else 0.0
+            p04_ok = (d_min_sb <= 1.50 * c_rad) and (post_om >= 0.25) and (post_om >= 2.2 * max(0.02, pre_om))
+            items.append(make_item(
+                f"{scene_id}_p04", "D3", "Striker impacts bronze bell and excites post-contact bell oscillation",
+                p04_ok,
+                f"min_dist_m={d_min_sb:.3f}m (limit={1.50*c_rad:.3f}m), bell_omega_pre={pre_om:.2f} -> post={post_om:.2f}rad/s",
+                "contact proximity and bell_omega_post >= 0.25 rad/s (> 2.2x pre-impact)",
+                "Verifies striker reaches the chime bell and transfers angular impulse.",
+                "State-conditioned check", "Pairwise striker-bell contact distance and pre/post bell angular speed", "Normalized against pre-contact stillness.", "4DCodeGym Prop Dynamics",
+            ))
+        else:
+            items.append(make_item(
+                f"{scene_id}_p04", "D3", "Striker impacts bronze bell and excites post-contact bell oscillation",
+                False, "striker_or_bell_not_found", "striker impacts bell with post-impact oscillation",
+                "Verifies striker reaches the chime bell and transfers angular impulse.",
+                "State-conditioned check", "Striker-bell contact", "Normalized against pre-contact stillness.", "4DCodeGym Prop Dynamics",
+            ))
+
+    elif fam == "drawbridge_relay":  # s52 Counterweight drawbridge & dual-ball momentum relay
+        dyn_map = {d["name"]: d for d in dyn}
+        bnd = track_data.get("bound", {})
+        spheres_all = [d for d in dyn if d["sphericity"] >= 0.72 and d["path_m"] > 0.25]
+        driver = next(
+            (dyn_map[n] for n in bnd.get("driver_ball", []) if n in dyn_map),
+            spheres_all[0] if spheres_all else None,
+        )
+        relay = next(
+            (dyn_map[n] for n in bnd.get("relay_ball", []) if n in dyn_map),
+            spheres_all[1] if len(spheres_all) >= 2 else None,
+        )
+        bucket = next((dyn_map[n] for n in bnd.get("bucket", []) if n in dyn_map), None)
+        bridge = next((dyn_map[n] for n in bnd.get("drawbridge", []) if n in dyn_map), None)
+        pins = [dyn_map[n] for n in bnd.get("pins", []) if n in dyn_map]
+
+        # s52_p01: Upper-trestle heavy steel sphere no-slip rolling descent (evaluated along upper ramp prior to bucket capture)
+        if driver is not None:
+            m_d = min(len(driver["speeds"]), len(driver["omega_vecs"]), len(driver["pos"]))
+            sp_d = driver["speeds"][:m_d]
+            om_d = np.linalg.norm(driver["omega_vecs"][:m_d], axis=1)
+            z_d = driver["pos"][:m_d, 2]
+            z_min_d = float(np.min(driver["pos"][:, 2]))
+            ramp_mask = (sp_d > 0.22) & (z_d > z_min_d + 0.08)
+            if not np.any(ramp_mask):
+                ramp_mask = sp_d > 0.22
+            R_d = max(0.02, driver["radius_m"])
+            med_roll_d = float(np.median((om_d[ramp_mask] * R_d) / sp_d[ramp_mask])) if np.any(ramp_mask) else 0.0
+            dz_d = driver["start_z"] - z_min_d
+            p01_ok = (dz_d >= 0.22) and (0.50 <= med_roll_d <= 1.55)
+            items.append(make_item(
+                f"{scene_id}_p01", "D2", "Heavy steel driver sphere rolls down upper trestle ramp without slipping",
+                p01_ok,
+                f"roll_ratio={med_roll_d:.2f} (R={R_d:.3f}m), delta_z={dz_d:.2f}m",
+                "0.50 ~ 1.55 and delta_z >= 0.22m",
+                "Checks no-slip rolling angular velocity and gravitational ramp drop into counterweight bucket.",
+                "Independent check", "Driver sphere linear speed, radius, and vertical descent", "Decoupled from ramp azimuth.", "4DCodeGym Prop Dynamics",
+            ))
+        else:
+            items.append(make_item(
+                f"{scene_id}_p01", "D2", "Heavy steel driver sphere rolls down upper trestle ramp without slipping",
+                False, "driver_ball_not_found", "0.50 ~ 1.55 and delta_z >= 0.22m",
+                "Checks no-slip rolling angular velocity and gravitational ramp drop.",
+                "Independent check", "Driver sphere kinematics", "Decoupled from ramp azimuth.", "4DCodeGym Prop Dynamics",
+            ))
+
+        # s52_p02: Counterweight bucket plunge & opposing drawbridge hoist coupling
+        if bucket is not None and bridge is not None:
+            m_bb = min(len(bucket["pos"]), len(bridge["pos"]))
+            zb = bucket["pos"][:m_bb, 2]
+            zd = bridge["pos"][:m_bb, 2]
+            bkt_drop = float(zb[0] - np.min(zb))
+            brg_lift = float(np.max(zd) - zd[0])
+            if np.std(zb) > 1e-4 and np.std(zd) > 1e-4:
+                cpl_corr = float(np.corrcoef(zb, zd)[0, 1])
+            else:
+                cpl_corr = 0.0
+            p02_ok = (bkt_drop >= 0.10) and (brg_lift >= 0.045) and (cpl_corr <= -0.60)
+            items.append(make_item(
+                f"{scene_id}_p02", "D4", "Loaded counterweight bucket descends and hoists hinged drawbridge leaf",
+                p02_ok,
+                f"bucket_drop_m={bkt_drop:.3f}m, bridge_lift_m={brg_lift:.3f}m, z_corr={cpl_corr:+.2f}",
+                "bucket_drop >= 0.10m, bridge_lift >= 0.045m, z_corr <= -0.60",
+                "Verifies opposing mechanical hoist coupling between descending bucket and rising bridge leaf.",
+                "Coupled mechanism check", "Bucket and drawbridge vertical COM trajectories", "Invariant to pulley or rocker linkage implementation.", "4DCodeGym Prop Dynamics",
+            ))
+        else:
+            items.append(make_item(
+                f"{scene_id}_p02", "D4", "Loaded counterweight bucket descends and hoists hinged drawbridge leaf",
+                False, "bucket_or_drawbridge_not_found", "bucket_drop >= 0.10m and bridge_lift >= 0.045m",
+                "Verifies opposing mechanical hoist coupling.",
+                "Coupled mechanism check", "Bucket and drawbridge vertical trajectories", "Invariant to linkage implementation.", "4DCodeGym Prop Dynamics",
+            ))
+
+        # s52_p03: Timed brass relay sphere crosses hoisted drawbridge gap
+        if relay is not None and bridge is not None:
+            m_rb = min(len(relay["pos"]), len(bridge["pos"]), len(relay["speeds"]), len(relay["omega_vecs"]))
+            brg_xy = bridge["pos"][:m_rb, :2]
+            rel_xy = relay["pos"][:m_rb, :2]
+            d_xy = np.linalg.norm(rel_xy - brg_xy, axis=1)
+            i_cross = int(np.argmin(d_xy))
+            min_xy_gap = float(d_xy[i_cross])
+            zd_b = bridge["pos"][:m_rb, 2]
+            brg_lift_tot = max(1e-4, float(np.max(zd_b) - zd_b[0]))
+            lift_frac_at_cross = float((zd_b[i_cross] - zd_b[0]) / brg_lift_tot)
+            rel_z_at_cross = float(relay["pos"][i_cross, 2])
+            brg_z_at_cross = float(zd_b[i_cross])
+            sp_r = relay["speeds"][:m_rb]
+            om_r = np.linalg.norm(relay["omega_vecs"][:m_rb], axis=1)
+            mask_r = sp_r > 0.22
+            R_r = max(0.02, relay["radius_m"])
+            med_roll_r = float(np.median((om_r[mask_r] * R_r) / sp_r[mask_r])) if np.any(mask_r) else 0.0
+            p03_ok = (
+                relay["path_m"] >= 1.35
+                and min_xy_gap <= max(0.35, 1.5 * bridge["radius_m"])
+                and lift_frac_at_cross >= 0.70
+                and rel_z_at_cross >= brg_z_at_cross - 0.05
+                and 0.45 <= med_roll_r <= 1.60
+            )
+            items.append(make_item(
+                f"{scene_id}_p03", "D4", "Timed brass relay sphere traverses the hoisted drawbridge without falling",
+                p03_ok,
+                f"path_m={relay['path_m']:.2f}m, bridge_lift_at_cross={lift_frac_at_cross*100:.0f}%, roll_ratio={med_roll_r:.2f}",
+                "path_m >= 1.35m, bridge_lift_at_cross >= 70%, roll_ratio in [0.45, 1.60]",
+                "Confirms synchronized arrival and supported rolling traversal across the raised bridge leaf.",
+                "Spatiotemporal synchronization check", "Bridge hoist fraction at relay crossing timestamp", "Decoupled from absolute track coordinates.", "4DCodeGym Prop Dynamics",
+            ))
+        else:
+            items.append(make_item(
+                f"{scene_id}_p03", "D4", "Timed brass relay sphere traverses the hoisted drawbridge without falling",
+                False, "relay_ball_or_drawbridge_not_found", "path_m >= 1.35m and bridge_lift_at_cross >= 70%",
+                "Confirms synchronized arrival and supported rolling traversal across the raised bridge leaf.",
+                "Spatiotemporal synchronization check", "Bridge hoist fraction at relay crossing", "Decoupled from absolute track coordinates.", "4DCodeGym Prop Dynamics",
+            ))
+
+        # s52_p04: 3-pin target triad post-crossing impact & topple cascade
+        if pins and relay is not None:
+            toppled = [
+                p for p in pins
+                if (abs(float(p["up_w"][-1, 2])) < 0.75 or p["max_omega"] >= 1.5) and p["path_m"] >= 0.04
+            ]
+            t_bridge_done = 0.0
+            if bridge is not None:
+                zd_b = bridge["pos"][:, 2]
+                i_hi = next((k for k, zv in enumerate(zd_b) if (zv - zd_b[0]) >= 0.70 * max(1e-4, float(np.max(zd_b) - zd_b[0]))), 0)
+                t_bridge_done = float((bridge["frames"][min(i_hi, len(bridge["frames"]) - 1)] - f0) / fps)
+            post_cross_pins = [p for p in toppled if p["t_active_s"] >= max(0.5, t_bridge_done - 0.15)]
+            p04_ok = (len(toppled) >= 3) and (len(post_cross_pins) == len(toppled))
+            items.append(make_item(
+                f"{scene_id}_p04", "D4", "Relay sphere topples all three target pins after crossing drawbridge",
+                p04_ok,
+                f"active_count={len(toppled)}/{len(pins)} toppled, post_bridge={len(post_cross_pins)}/{len(toppled)}",
+                "3/3 pins toppled after drawbridge hoist",
+                "Verifies end-to-end momentum delivery knocking down the 3-pin target triad.",
+                "State-conditioned check", "Pin tilt orientation and post-hoist activation time", "Decoupled from pin array azimuth.", "4DCodeGym Prop Dynamics",
+            ))
+        else:
+            items.append(make_item(
+                f"{scene_id}_p04", "D4", "Relay sphere topples all three target pins after crossing drawbridge",
+                False, "target_pins_not_found", "3/3 pins toppled after drawbridge hoist",
+                "Verifies end-to-end momentum delivery knocking down the 3-pin target triad.",
+                "State-conditioned check", "Pin tilt orientation", "Decoupled from pin array azimuth.", "4DCodeGym Prop Dynamics",
+            ))
 
     # 11. D5: Anti-Cheat Audit
     force_fields = [o.name for o in sc.objects if o.field and o.field.type != "NONE"]

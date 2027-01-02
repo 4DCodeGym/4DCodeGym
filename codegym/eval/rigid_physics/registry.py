@@ -1,4 +1,4 @@
-"""Scene registry for Prop Dynamics & Chained Rigid-Body evaluation (scenes #41-#50)."""
+"""Scene registry for Prop Dynamics & Chained Rigid-Body evaluation (scenes #41-#52)."""
 from __future__ import annotations
 
 from typing import Dict, Any
@@ -150,6 +150,43 @@ SCENES: Dict[str, Dict[str, Any]] = {
         "speed_ramp": False,
         "allow_initial_kinematic": False,
         "physics_family": "rube_goldberg",
+    },
+    "s51": {
+        "scene_id": 51,
+        "code": "#51",
+        "category": "Chained Physics Mechanisms",
+        "title": "Anchor escapement & cam chime release",
+        "expected_collections": {
+            "pendulum": ["ROLE_pendulum", "PROP_pendulum"],
+            "pallet": ["ROLE_pallet", "PROP_anchor_pallet"],
+            "escape_wheel": ["ROLE_escape_wheel", "PROP_escape_wheel"],
+            "latch": ["ROLE_latch", "PROP_release_latch"],
+            "striker": ["ROLE_striker", "PROP_striker_ball"],
+            "bell": ["ROLE_bell", "PROP_chime_bell"],
+            "scene": ["SCENE_clockwork_atelier"],
+        },
+        "speed_ramp": False,
+        "allow_initial_kinematic": False,
+        "spec_duration_s": 10.0,
+        "physics_family": "escapement_chime",
+    },
+    "s52": {
+        "scene_id": 52,
+        "code": "#52",
+        "category": "Chained Physics Mechanisms",
+        "title": "Counterweight drawbridge & dual-ball momentum relay",
+        "expected_collections": {
+            "driver_ball": ["ROLE_driver_ball", "PROP_driver_ball"],
+            "bucket": ["ROLE_bucket", "PROP_counterweight_bucket"],
+            "drawbridge": ["ROLE_drawbridge", "PROP_drawbridge_leaf"],
+            "relay_ball": ["ROLE_relay_ball", "PROP_relay_ball"],
+            "pins": ["ROLE_pins", "PROP_target_pins"],
+            "scene": ["SCENE_trestle_workshop"],
+        },
+        "speed_ramp": False,
+        "allow_initial_kinematic": False,
+        "spec_duration_s": 12.0,
+        "physics_family": "drawbridge_relay",
     },
 }
 

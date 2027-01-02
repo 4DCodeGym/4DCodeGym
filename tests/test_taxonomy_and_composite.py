@@ -8,16 +8,23 @@ from codegym.eval.composite import compute_task_composite
 from codegym.paths import TASKS_DIR
 
 
-def test_taxonomy_50_scenes():
+def test_taxonomy_52_scenes():
     tax = json.loads((TASKS_DIR / "taxonomy.json").read_text(encoding="utf-8"))
-    assert len(tax) == 50
+    assert len(tax) == 52
     cinema = [x for x in tax if x["track"] == "cinematic_4d"]
     rigid = [x for x in tax if x["track"] == "prop_dynamics"]
     assert len(cinema) == 40
-    assert len(rigid) == 10
+    assert len(rigid) == 12
+    assert [int(x["scene_id"]) for x in tax] == list(range(1, 53))
     for item in tax:
-        assert item["conditions"] == ["without_assets"]
+        assert item["conditions"] == ["without_assets", "with_assets"]
         assert int(item["shots"]) >= 1
+    cc_by_mechanisms = [x for x in rigid if int(x["scene_id"]) in (51, 52)]
+    assert len(cc_by_mechanisms) == 2
+    for item in cc_by_mechanisms:
+        assert item["asset_license"] == "CC-BY-4.0"
+        assert item["modality"] == "V2V"
+        assert item["action_class"] == "Contraptions"
 
 
 def test_composite_weighting():

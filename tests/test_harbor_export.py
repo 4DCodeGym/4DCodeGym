@@ -50,3 +50,32 @@ def test_harbor_test_sh_offline_and_fail_safe():
         assert "--skip-dino" in test_sh
         df = (out / "s15-s2v-without_assets" / "environment" / "Dockerfile").read_text(encoding="utf-8")
         assert "chown 0:0 /task" in df
+
+
+def test_export_harbor_new_cc_by_mechanisms_51_52_both_conditions():
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "harbor"
+        dirs = export_harbor_tasks(
+            out_dir=out,
+            scene_ids=[51, 52],
+            conditions=("without_assets", "with_assets"),
+        )
+        assert len(dirs) == 4
+        expected = [
+            "s51-v2v-without_assets",
+            "s51-v2v-with_assets",
+            "s52-v2v-without_assets",
+            "s52-v2v-with_assets",
+        ]
+        ds_toml = (out / "dataset.toml").read_text(encoding="utf-8")
+        for tid in expected:
+            assert f'"{tid}"' in ds_toml
+            tdir = out / tid
+            assert (tdir / "task.toml").is_file()
+            assert (tdir / "instruction.md").is_file()
+            assert (tdir / "environment" / "Dockerfile").is_file()
+            test_sh = (tdir / "tests" / "test.sh").read_text(encoding="utf-8")
+            assert os.access(tdir / "tests" / "test.sh", os.X_OK)
+            assert "score-physics" in test_sh
+            cond = tid.split("-", 2)[2]
+            assert f"--condition v2v-{cond}" in test_sh
